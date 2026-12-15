@@ -1,0 +1,63 @@
+# Amalia Del Giudice: notas de diseño
+
+## Dirección (versión 3, diciembre de 2026)
+
+Un sitio clásico de solista, en la línea de las referencias que pasó el cliente (Pierre Génisson, Martin Fröst, Julian Bliss, David Shifrin). Se descartaron las versiones anteriores:
+
+- **Versión 1:** quedó igual al sitio de Sonora.
+- **Versión 2:** un clarinete dibujado como índice. Al cliente le pareció creativa, pero demasiado osada. Además, los dibujos no se parecían a un clarinete real.
+
+## Estructura
+
+1. **Menú superior fijo:** el nombre a la izquierda y las secciones a la derecha. En celular, un botón «Menú» despliega la lista.
+2. **Portada en dos mitades:**
+   - a la izquierda, el nombre, «Clarinetista», una frase, dos botones y el último disco;
+   - a la derecha, una foto grande, que es el lugar del retrato de Amalia.
+3. **Biografía:** el texto con la foto en la orquesta al costado y, debajo, una franja «Orquestas y ensambles» con la foto de AKor Trío.
+4. **Estrenos y conciertos como solista.**
+5. **Discografía:** una grilla de tapas cuadradas, de a cuatro en compu. Tango Ballet figura como single, y la portada muestra ¡UFF! como último disco. Si un disco tiene tapa y contratapa, se pasa de una a otra deslizando o con la flecha. Debajo de cada disco, «Escuchar en YouTube» (en Senanes y en los dos de Argos lleva a un solo tema y lo nombra). Si se suman Spotify u otras plataformas, se agregan en `escuchar` y la línea pasa a «Escuchar en YouTube y Spotify».
+6. **Videos:** cuatro videos reales: Huellas en el aire (Senanes), las obras de Lerman con Clariperú, Tango Ballet con Torre7 y el quinteto de Villa-Lobos. El reproductor de YouTube carga recién al tocar uno.
+7. **Clases.**
+8. **Marcas que representa:** Selmer, BG y D'Addario, con texto y sin logos dibujados. Selmer y BG enlazan a la página de Amalia en cada marca; D'Addario no tiene.
+9. **Cañas y boquillas D'Addario:**
+   - un recuadro «¿No sabés cuál elegir?» para pedir asesoramiento;
+   - dos tarjetas, «Cañas» y «Boquillas». Cada una abre un catálogo encima de la página (idea tomada del visor de Sonora);
+   - en el catálogo se pasa de modelo con las flechas, el teclado, deslizando o con las miniaturas. Esc lo cierra;
+   - cañas: Reserve Classic, Reserve, Reserve Evolution, Royal Mitchell Lurie, Rico y VENN. Boquillas: Reserve, Reserve Evolution y Graftonite;
+   - textos y durezas tomados de daddario.com;
+   - cada «Consultar» cierra el catálogo y lleva al formulario con el producto ya escrito.
+10. **Contacto:** el formulario y las redes.
+11. **Pie oscuro.**
+
+## Paleta y tipos
+
+| Nombre | Hex | Uso |
+|---|---|---|
+| blanco | #FFFFFF | fondo |
+| gris | #F2F1EE | secciones alternas y formulario |
+| tinta | #1F1D1E | texto, botones, banda de videos, pie |
+| suave | #5F5A5C | texto secundario |
+| bordó | #7B2D3B | acento: línea sobre los títulos, enlace actual, «Clarinetista» |
+
+- **Títulos:** Bodoni Moda.
+- **Texto:** Instrument Sans.
+
+## Fotos
+
+- **De Amalia, bajadas de sus páginas públicas:**
+  - el retrato de la portada, de Henri Selmer Paris;
+  - el retrato con la abrazadera, en Marcas, de BG France;
+  - la foto en la orquesta, en Biografía, en 1440 × 1920 (la pasó el cliente);
+  - AKor Trío, en Biografía: el afiche del concierto con los datos borrados. La versión entera, sin textos, está en `material/akor-trio-sin-texto.jpg`.
+- **De los productos:** las fotos oficiales de daddario.com, en `public/img/productos/`.
+- **Provisoria de Wikimedia Commons:** la partitura de Clases.
+
+## Pendiente de Amalia
+
+- **Fotos:** los originales en alta resolución y el nombre de cada fotógrafo, antes de publicar.
+- **Foto que falta:** una de Amalia dando clase.
+- **Productos:** confirmar cuáles de las cañas y boquillas D'Addario vende, en qué cajas y a qué precio.
+- **Tapas:** están las siete. Faltan las contratapas de los discos que no son de Argos (van en `tapas` dentro de `src/data.js`). La de 5 esquinas porteñas y la de Senanes llegaron en 500 px; conviene pedirlas más grandes. Confirmar el año del CD 2 de Argos (Colección Revista Clásica): por ahora dice 2000.
+- **Correo real:** hoy es `.example`.
+- **Datos a confirmar:** precios y productos.
+- **Detalle de las clases y los años en la Banda Sinfónica:** están marcados «PROVISORIO» en `src/data.js`.
