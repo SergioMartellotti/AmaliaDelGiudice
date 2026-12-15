@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { PAGINAS } from './paginas';
 import { Enlace, ir, useRuta } from './rutas';
+import { useAparecer } from './aparecer';
 import Cabecera from './components/Cabecera';
 import Inicio from './components/Inicio';
 import Biografia from './components/Biografia';
@@ -50,6 +51,9 @@ export default function App() {
   );
 
   // Después de cada navegación: si hay #sección, va a esa sección; si cambió de página, arriba de todo.
+  // los bloques de cada página aparecen al llegar a ellos
+  useAparecer(principal, ruta);
+
   useLayoutEffect(() => {
     const cambioDePagina = anterior.current !== ruta;
     anterior.current = ruta;

@@ -17,6 +17,12 @@
   --pad: clamp(20px, 5vw, 64px);
   --cabecera: 72px;
   --arriba: clamp(40px, 4.5vw, 60px); /* aire entre la cabecera y el título de cada página */
+
+  /* movimiento: una sola curva (sale rápido y frena suave) y tres duraciones para todo el sitio */
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --rapido: 160ms;
+  --medio: 280ms;
+  --lento: 800ms;
 }
 
 *,
@@ -193,7 +199,15 @@ main > .seccion:first-child {
   font: 600 0.9375rem/1 var(--sans);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    scale var(--rapido) var(--curva);
+}
+
+.boton:active {
+  scale: 0.97;
 }
 
 .boton:hover {
@@ -386,7 +400,6 @@ main > .seccion:first-child {
   position: relative;
   min-height: 100%;
   overflow: hidden;
-  background: #120f10;
 }
 
 /* la imagen mide media pantalla de ancho, como cuando llegaba al borde: Amalia se ve del mismo tamaño
@@ -1537,8 +1550,15 @@ html:has(.catalogo[open]) {
     cursor: pointer;
   }
 
+  /* el menú baja apenas y se aclara al abrirse; se cierra más rápido de lo que se abre */
   .menu {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity var(--rapido) ease-in,
+      translate var(--rapido) ease-in,
+      visibility 0s var(--rapido);
     position: absolute;
     top: 100%;
     left: 0;
@@ -1550,8 +1570,27 @@ html:has(.catalogo[open]) {
   }
 
   .cabecera.is-abierto .menu {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--medio) var(--curva),
+      translate var(--medio) var(--curva),
+      visibility 0s;
   }
+
+  /* los ítems llegan uno tras otro */
+  .cabecera.is-abierto .menu li {
+    animation: aparecer var(--medio) var(--curva) backwards;
+  }
+
+  .cabecera.is-abierto .menu li:nth-child(2) { animation-delay: 30ms; }
+  .cabecera.is-abierto .menu li:nth-child(3) { animation-delay: 60ms; }
+  .cabecera.is-abierto .menu li:nth-child(4) { animation-delay: 90ms; }
+  .cabecera.is-abierto .menu li:nth-child(5) { animation-delay: 120ms; }
+  .cabecera.is-abierto .menu li:nth-child(6) { animation-delay: 150ms; }
+  .cabecera.is-abierto .menu li:nth-child(7) { animation-delay: 180ms; }
+  .cabecera.is-abierto .menu li:nth-child(8) { animation-delay: 210ms; }
 
   .menu ul {
     flex-direction: column;
@@ -1714,11 +1753,83 @@ html:has(.catalogo[open]) {
   }
 }
 
+/* ---------- movimiento ---------- */
+
+/* Los bloques aparecen subiendo apenas y aclarándose, uno tras otro (src/aparecer.js decide cuáles y cuándo).
+   Solo con la clase «anima», que no se pone si el sistema pide reducir el movimiento. */
+.anima [data-aparecer]:not(.visible) {
+  opacity: 0;
+}
+
+.anima [data-aparecer].visible {
+  animation: aparecer var(--lento) var(--curva) backwards;
+  animation-delay: var(--retraso, 0ms);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* Entrada de la portada, solo al abrir el sitio: el texto sube línea por línea y la foto se asienta. */
+.entrada .portada__nombre,
+.entrada .portada__oficio,
+.entrada .portada__bajada,
+.entrada .portada .acciones,
+.entrada .portada__disco {
+  animation: aparecer 900ms var(--curva) backwards;
+}
+
+.entrada .portada__nombre {
+  animation-delay: 150ms;
+}
+
+.entrada .portada__oficio {
+  animation-delay: 300ms;
+}
+
+.entrada .portada__bajada {
+  animation-delay: 420ms;
+}
+
+.entrada .portada .acciones {
+  animation-delay: 540ms;
+}
+
+.entrada .portada__disco {
+  animation-delay: 660ms;
+}
+
+/* la foto espera a estar cargada: hasta entonces no se ve nada (ni un marco vacío) */
+.entrada .portada__foto:not([data-cargada]) img {
+  opacity: 0;
+}
+
+.entrada .portada__foto[data-cargada] img {
+  animation: asentarse 1600ms var(--curva) backwards;
+}
+
+@keyframes asentarse {
+  from {
+    opacity: 0;
+    scale: 1.05;
+  }
+}
+
+/* el apellido entra un instante después del nombre */
+.entrada .portada__nombre span {
+  animation: aparecer 900ms var(--curva) 260ms backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
   }
 }
