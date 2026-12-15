@@ -155,20 +155,20 @@ export default function Canas({ onPedir }) {
   };
 
   return (
-    <section id="canas" className="seccion seccion--gris" aria-labelledby="canas-t">
+    <section id="equipamiento" className="seccion" aria-labelledby="canas-t">
       <div className="contenedor">
         <div className="tienda__cabeza">
           <div>
-            <h2 id="canas-t" className="titulo">
-              Cañas y boquillas D’Addario
-            </h2>
+            <h1 id="canas-t" className="titulo" tabIndex={-1}>
+              Equipamiento
+            </h1>
             <p className="intro">
-              Amalia es especialista de producto de D’Addario Woodwinds para América Latina. Vende sus cañas y boquillas
-              para clarinete y te ayuda a elegir las que van con tu instrumento.
+              Cañas y boquillas D’Addario para clarinete. Amalia es especialista de producto de D’Addario Woodwinds para
+              América Latina: las vende y te ayuda a elegir las que van con tu instrumento.
             </p>
           </div>
           <div className="asesoria">
-            <h3 className="asesoria__titulo">¿No sabés cuál elegir?</h3>
+            <h2 className="asesoria__titulo">¿No sabés cuál elegir?</h2>
             <p>
               Contale a Amalia qué clarinete, boquilla y dureza usás hoy, y te recomienda el corte y la dureza para probar.
             </p>

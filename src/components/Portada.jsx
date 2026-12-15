@@ -1,6 +1,7 @@
 import Foto from './Foto';
 import Tapa from './Tapa';
 import { DISCOS, YOUTUBE } from '../data';
+import { Enlace } from '../rutas';
 
 export default function Portada() {
   // el último disco que no sea un single
@@ -17,15 +18,15 @@ export default function Portada() {
           École Normale de Musique de Paris.
         </p>
         <div className="acciones">
-          <a className="boton" href="#contacto">
+          <Enlace className="boton" a="/#contacto">
             Escribir a Amalia
-          </a>
+          </Enlace>
           <a className="boton boton--borde" href={YOUTUBE} target="_blank" rel="noreferrer">
             Ver videos en YouTube
           </a>
         </div>
 
-        <a className="portada__disco" href="#discos">
+        <Enlace className="portada__disco" a="/discos">
           <Tapa disco={ultimo} chica />
           <span>
             <span className="portada__disco-rotulo">Último disco</span>
@@ -34,7 +35,7 @@ export default function Portada() {
               {ultimo.con}, {ultimo.anio}
             </span>
           </span>
-        </a>
+        </Enlace>
       </div>
 
       {/* Retrato de Amalia publicado por Henri Selmer Paris. Pedirle a Amalia el original y el nombre del fotógrafo. */}

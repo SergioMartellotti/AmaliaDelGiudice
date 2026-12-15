@@ -1,4 +1,5 @@
 import { CREDITOS, FOTOS_DE_AMALIA, MENU, REDES } from '../data';
+import { Enlace } from '../rutas';
 
 export default function Pie() {
   return (
@@ -13,7 +14,7 @@ export default function Pie() {
             <ul className="pie__menu">
               {MENU.map((m) => (
                 <li key={m.id}>
-                  <a href={`#${m.id}`}>{m.nombre}</a>
+                  <Enlace a={m.a}>{m.nombre}</Enlace>
                 </li>
               ))}
             </ul>
