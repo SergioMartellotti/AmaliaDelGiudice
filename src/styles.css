@@ -419,7 +419,10 @@ a {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(40px, 6vw, 88px);
   align-items: center;
-  margin-top: clamp(64px, 8vw, 112px);
+  /* separada de la biografía por una línea, como las de la lista de ensambles */
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(56px, 7vw, 96px);
+  border-top: 1px solid var(--linea);
 }
 
 .conjuntos__foto {
