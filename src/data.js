@@ -32,17 +32,16 @@ export const ENSAMBLES = [
   { nombre: 'Quinteto y Ensamble de Clarinetes de Buenos Aires', rol: 'Ensambles de clarinetes', cuando: 'Fundadora y directora' },
 ];
 
-// Las tapas van en public/img/discos/ como <foto>-320.jpg y <foto>-<ancho>.jpg ("alto" solo si no es cuadrada).
-// Si un disco tiene dos imágenes en "tapas" (la tapa y la contratapa), se pueden deslizar.
+// Las tapas van en public/img/discos/ como <foto>-320.jpg y <foto>-<ancho>.jpg.
 // "escuchar" lista dónde está el disco (YouTube, Spotify…); "tema" si lleva a un solo tema y no al disco entero.
 // "tipo: 'Single'" lo marca como single y lo saltea como «Último disco» en la portada.
-// PROVISORIO: los discos sin tapas muestran una tapa tipográfica con los colores de "fondo" y "tinta".
+// PROVISORIO: los discos sin tapa muestran una tapa tipográfica con los colores de "fondo" y "tinta".
 export const DISCOS = [
   {
     titulo: '¡UFF!',
     anio: '2023',
     con: 'Torre7 Ensamble',
-    tapas: [{ foto: 'uff', ancho: 640 }],
+    tapa: { foto: 'uff', ancho: 640 },
     escuchar: [{ donde: 'YouTube', url: 'https://www.youtube.com/watch?v=lGZ6kN9Bbsk&list=OLAK5uy_nKiEEUkg9fuXZ5tDFhNq9NXjx4xWiAuvs' }],
   },
   {
@@ -50,28 +49,28 @@ export const DISCOS = [
     tipo: 'Single',
     anio: '2024',
     con: 'Torre7 Ensamble',
-    tapas: [{ foto: 'tango-ballet', ancho: 640 }],
+    tapa: { foto: 'tango-ballet', ancho: 640 },
     escuchar: [{ donde: 'YouTube', url: 'https://www.youtube.com/watch?v=taRyP7XiIfM&list=OLAK5uy_l440NoIlc01KLoSCx-vJDr5MNqypVAGm0' }],
   },
   {
     titulo: 'Senanes Vientos. Antología sonora, Vol. II',
     anio: '2023',
     con: 'Obras de Gabriel Senanes. Amalia toca Fugazzetango, para clarinete solo',
-    tapas: [{ foto: 'senanes-vientos', ancho: 500 }],
+    tapa: { foto: 'senanes-vientos', ancho: 500 },
     escuchar: [{ donde: 'YouTube', tema: 'Fugazzetango', url: 'https://www.youtube.com/watch?v=PW_nVCmJPN4&list=OLAK5uy_n0s8q6usAWJfdTK7No8f0YFX4DF5wZYBE' }],
   },
   {
     titulo: '5 esquinas porteñas y otras músicas con clarinete',
     anio: '2017',
     con: 'Con Fernando Lerman y el Quinteto de Clarinetes de Buenos Aires',
-    tapas: [{ foto: 'cinco-esquinas', ancho: 500 }],
+    tapa: { foto: 'cinco-esquinas', ancho: 500 },
     escuchar: [{ donde: 'YouTube', url: 'https://www.youtube.com/watch?v=83-qUcYProE&list=OLAK5uy_lTPVPzgTKxSz6Uxdf9LRI_DGyqw_aIgwk' }],
   },
   {
     titulo: 'Premios Municipales (y algo más)',
     anio: '2009',
     con: 'Trío Sine Nomine',
-    tapas: [{ foto: 'premios-municipales', ancho: 640 }],
+    tapa: { foto: 'premios-municipales', ancho: 640 },
     escuchar: [{ donde: 'YouTube', url: 'https://www.youtube.com/watch?v=bGuLj7sNZHg&list=OLAK5uy_nLM2XJnlMabGeDNJW_8sFIFV7KbpfjH00' }],
   },
   // Los dos discos de Argos: el CD 1 (Radio Clásica, © 1998 según su contratapa) y el CD 2 (Colección Revista Clásica, según flautistico.com).
@@ -80,10 +79,7 @@ export const DISCOS = [
     titulo: 'Quinteto de Vientos Argos',
     anio: '2000',
     con: 'Ligeti, Gandini, Françaix, Ibert y Arnold. Colección Revista Clásica',
-    tapas: [
-      { foto: 'argos-revista-clasica', ancho: 640 },
-      { foto: 'argos-revista-clasica-dorso', ancho: 640 },
-    ],
+    tapa: { foto: 'argos-revista-clasica', ancho: 640 },
     // en YouTube está solo un tema del disco
     escuchar: [{ donde: 'YouTube', tema: 'Ligeti', url: 'https://www.youtube.com/watch?v=Qte22QXy6zQ' }],
   },
@@ -91,11 +87,7 @@ export const DISCOS = [
     titulo: 'Quinteto de Vientos Argos',
     anio: '1998',
     con: 'Hindemith, Bozza, Piazzolla y Villa-Lobos. CD Radio Clásica',
-    tapas: [
-      { foto: 'argos-radio-clasica', ancho: 640 },
-      // la contratapa es más ancha que alta: se muestra entera, sin recortar
-      { foto: 'argos-radio-clasica-dorso', ancho: 640, alto: 550 },
-    ],
+    tapa: { foto: 'argos-radio-clasica', ancho: 640 },
     // en YouTube está solo un tema del disco
     escuchar: [{ donde: 'YouTube', tema: 'Villa-Lobos', url: 'https://www.youtube.com/watch?v=CJMjnJF9fTQ' }],
   },

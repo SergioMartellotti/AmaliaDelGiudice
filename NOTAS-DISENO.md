@@ -15,7 +15,7 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
    - a la derecha, el retrato de Amalia de arriba abajo, dentro del ancho de la página: se recorta fondo a los costados y ella se ve del mismo tamaño que cuando la foto llegaba al borde.
 3. **Biografía:** el texto con la foto en la orquesta al costado y, debajo, una franja «Orquestas y ensambles» con la foto de AKor Trío.
 4. **Estrenos y conciertos como solista.**
-5. **Discografía:** una grilla de tapas cuadradas, de a cuatro en compu. Tango Ballet figura como single, y la portada muestra ¡UFF! como último disco. Si un disco tiene tapa y contratapa, se pasa de una a otra deslizando o con la flecha. Debajo de cada disco, «Escuchar en YouTube» (en Senanes y en los dos de Argos lleva a un solo tema y lo nombra). Si se suman Spotify u otras plataformas, se agregan en `escuchar` y la línea pasa a «Escuchar en YouTube y Spotify».
+5. **Discografía:** una grilla de tapas cuadradas, de a cuatro en compu. Tango Ballet figura como single, y la portada muestra ¡UFF! como último disco. Debajo de cada disco, «Escuchar en YouTube» (en Senanes y en los dos de Argos lleva a un solo tema y lo nombra). Si se suman Spotify u otras plataformas, se agregan en `escuchar` y la línea pasa a «Escuchar en YouTube y Spotify».
 6. **Videos:** cuatro videos reales: Huellas en el aire (Senanes), las obras de Lerman con Clariperú, Tango Ballet con Torre7 y el quinteto de Villa-Lobos. El reproductor de YouTube carga recién al tocar uno.
 7. **Clases.**
 8. **Marcas que representa:** Selmer, BG y D'Addario, con texto y sin logos dibujados. Selmer y BG enlazan a la página de Amalia en cada marca; D'Addario no tiene.
@@ -57,7 +57,7 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
 - **Fotos:** los originales en alta resolución y el nombre de cada fotógrafo, antes de publicar.
 - **Foto que falta:** una de Amalia dando clase.
 - **Productos:** confirmar cuáles de las cañas y boquillas D'Addario vende, en qué cajas y a qué precio.
-- **Tapas:** están las siete. Faltan las contratapas de los discos que no son de Argos (van en `tapas` dentro de `src/data.js`). La de 5 esquinas porteñas y la de Senanes llegaron en 500 px; conviene pedirlas más grandes. Confirmar el año del CD 2 de Argos (Colección Revista Clásica): por ahora dice 2000.
+- **Tapas:** están las siete, solo el frente (van en `tapa` dentro de `src/data.js`). La de 5 esquinas porteñas y la de Senanes llegaron en 500 px; conviene pedirlas más grandes. Confirmar el año del CD 2 de Argos (Colección Revista Clásica): por ahora dice 2000.
 - **Correo real:** hoy es `.example`.
 - **Datos a confirmar:** precios y productos.
 - **Detalle de las clases y los años en la Banda Sinfónica:** están marcados «PROVISORIO» en `src/data.js`.
