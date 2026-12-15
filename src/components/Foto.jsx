@@ -14,8 +14,8 @@ export default function Foto({
   return (
     <figure className={`foto ${className}`}>
       <img
-        src={`/img/${base}-${medio}.jpg`}
-        srcSet={anchos.map((w) => `/img/${base}-${w}.jpg ${w}w`).join(', ')}
+        src={`${import.meta.env.BASE_URL}img/${base}-${medio}.jpg`}
+        srcSet={anchos.map((w) => `${import.meta.env.BASE_URL}img/${base}-${w}.jpg ${w}w`).join(', ')}
         sizes={sizes}
         width={ancho}
         height={alto}

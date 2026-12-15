@@ -295,17 +295,20 @@ a {
 
 /* ---------- portada ---------- */
 
+/* la portada usa el mismo ancho que las demás secciones: texto a la izquierda, foto a la derecha */
 .portada {
+  --aire-portada: clamp(40px, 6vh, 72px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  max-width: calc(var(--ancho) + 2 * var(--pad));
   min-height: calc(100svh - var(--cabecera));
+  margin-inline: auto;
+  padding: var(--aire-portada) var(--pad);
 }
 
 .portada__texto {
-  /* alinea el texto con el borde izquierdo de las demás secciones */
-  width: min(calc(100% - var(--pad)), calc(var(--ancho) / 2));
-  margin-left: auto;
-  padding: clamp(48px, 8vh, 96px) clamp(32px, 5vw, 80px) clamp(40px, 6vh, 64px) 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -368,7 +371,10 @@ a {
 
 .portada__foto {
   position: relative;
-  min-height: 100%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  /* que entre entera en la pantalla, con aire arriba y abajo */
+  max-height: calc(100svh - var(--cabecera) - 2 * var(--aire-portada));
   background: #120f10;
 }
 
@@ -1498,7 +1504,9 @@ html:has(.catalogo[open]) {
 
   .portada {
     grid-template-columns: 1fr;
+    gap: 0;
     min-height: 0;
+    padding: 0;
   }
 
   .portada__texto {

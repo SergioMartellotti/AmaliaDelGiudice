@@ -163,48 +163,51 @@ export const MARCAS = [
   },
 ];
 
+// las fotos de public/img/productos/, con la base del sitio (en GitHub Pages es /AmaliaDelGiudice/)
+const producto = (archivo) => `${import.meta.env.BASE_URL}img/productos/${archivo}`;
+
 // Productos de D'Addario Woodwinds para clarinete en si bemol, según daddario.com
 // (colecciones clarinet-reeds y bb-clarinet-mouthpieces). Las fotos son las oficiales de daddario.com.
 // PROVISORIO: confirmar con Amalia cuáles vende, en qué cajas y a qué precio.
 export const CANAS = [
   {
     nombre: 'Reserve Classic',
-    foto: '/img/productos/reserve-classic.webp',
+    foto: producto('reserve-classic.webp'),
     tipo: 'Caña natural',
     texto: 'Vamp largo para tener más color y volumen, esquinas cuadradas para una respuesta fácil y una punta más gruesa que da apoyo.',
     medidas: 'Durezas 2 a 4½, con 3½+ y 4+',
   },
   {
     nombre: 'Reserve',
-    foto: '/img/productos/reserve.webp',
+    foto: producto('reserve.webp'),
     tipo: 'Caña natural',
     texto: 'Vamp corto para un sonido parejo en todos los registros, esquinas redondeadas para un timbre cálido y punta fina para responder rápido.',
     medidas: 'Durezas 2 a 4½, con 3½+ y 4+',
   },
   {
     nombre: 'Reserve Evolution',
-    foto: '/img/productos/reserve-evolution.webp',
+    foto: producto('reserve-evolution.webp'),
     tipo: 'Caña natural',
     texto: 'El corte más grueso de la línea Reserve: sonido redondo, más proyección, articulación clara y un timbre cálido y flexible.',
     medidas: 'Durezas 2½ a 5, con 3½+',
   },
   {
     nombre: 'Royal Mitchell Lurie',
-    foto: '/img/productos/mitchell-lurie.webp',
+    foto: producto('mitchell-lurie.webp'),
     tipo: 'Caña natural',
     texto: 'Punta fina y corte sin limar con un lomo más firme. Un sonido cálido y refinado para estudiantes avanzados.',
     medidas: 'Durezas 1½ a 5',
   },
   {
     nombre: 'Rico',
-    foto: '/img/productos/rico.webp',
+    foto: producto('rico.webp'),
     tipo: 'Caña natural',
     texto: 'Responde enseguida y ayuda a sacar un sonido claro desde las primeras notas. La caña para quien empieza.',
     medidas: 'Durezas 1½ a 4',
   },
   {
     nombre: 'VENN',
-    foto: '/img/productos/venn.webp',
+    foto: producto('venn.webp'),
     tipo: 'Caña sintética',
     texto: 'Hecha con fibras de polímero, resina y caña natural: las ventajas de una sintética con el sonido y la respuesta de una caña.',
     medidas: 'Durezas 2 a 4, con 3½+',
@@ -214,21 +217,21 @@ export const CANAS = [
 export const BOQUILLAS = [
   {
     nombre: 'Reserve',
-    foto: '/img/productos/boquilla-reserve.webp',
+    foto: producto('boquilla-reserve.webp'),
     tipo: 'Boquilla de ebonita',
     texto: 'Inspirada en las boquillas antiguas más buscadas de los años veinte. Fresada, no moldeada, con tolerancias muy estrictas.',
     medidas: 'Modelos X0, X5, X10, X10E, X15E y X25E',
   },
   {
     nombre: 'Reserve Evolution',
-    foto: '/img/productos/boquilla-reserve-evolution.webp',
+    foto: producto('boquilla-reserve-evolution.webp'),
     tipo: 'Boquilla de ebonita',
     texto: 'Sonido cálido y refinado, respuesta rápida y articulación fácil, para tocar distintos estilos. También en versión marmolada.',
     medidas: 'Modelos EV10 y EV10E',
   },
   {
     nombre: 'Graftonite',
-    foto: '/img/productos/boquilla-graftonite.webp',
+    foto: producto('boquilla-graftonite.webp'),
     tipo: 'Boquilla de policarbonato',
     texto: 'Diseñada por Arnold Brilhart en un material resistente que facilita la emisión del sonido.',
     medidas: 'Modelos B3, B5 y C7',

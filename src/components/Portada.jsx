@@ -44,7 +44,7 @@ export default function Portada() {
         alt="Amalia Del Giudice con su clarinete, en un retrato de estudio sobre fondo celeste"
         ancho={1280}
         alto={1600}
-        sizes="(max-width: 899px) 100vw, 50vw"
+        sizes="(max-width: 899px) 100vw, 560px"
         posicion="50% 22%"
         prioridad
       />

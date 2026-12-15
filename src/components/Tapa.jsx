@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
 
 const NOMBRES = ['Tapa', 'Contratapa'];
+const CARPETA = `${import.meta.env.BASE_URL}img/discos/`;
 
 function Imagen({ t, alt, sizes }) {
   return (
     <img
-      src={`/img/discos/${t.foto}-320.jpg`}
-      srcSet={`/img/discos/${t.foto}-320.jpg 320w, /img/discos/${t.foto}-${t.ancho}.jpg ${t.ancho}w`}
+      src={`${CARPETA}${t.foto}-320.jpg`}
+      srcSet={`${CARPETA}${t.foto}-320.jpg 320w, ${CARPETA}${t.foto}-${t.ancho}.jpg ${t.ancho}w`}
       sizes={sizes}
       alt={alt}
       width={t.ancho}
