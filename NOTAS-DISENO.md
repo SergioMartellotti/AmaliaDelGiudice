@@ -12,7 +12,7 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
 1. **Menú superior fijo:** el nombre a la izquierda y las secciones a la derecha. En celular, un botón «Menú» despliega la lista.
 2. **Portada en dos mitades:**
    - a la izquierda, el nombre, «Clarinetista», una frase, dos botones y el último disco;
-   - a la derecha, el retrato de Amalia, dentro del mismo ancho que el resto de la página (en el celular va arriba y de borde a borde).
+   - a la derecha, el retrato de Amalia de arriba abajo, dentro del ancho de la página: se recorta fondo a los costados y ella se ve del mismo tamaño que cuando la foto llegaba al borde.
 3. **Biografía:** el texto con la foto en la orquesta al costado y, debajo, una franja «Orquestas y ensambles» con la foto de AKor Trío.
 4. **Estrenos y conciertos como solista.**
 5. **Discografía:** una grilla de tapas cuadradas, de a cuatro en compu. Tango Ballet figura como single, y la portada muestra ¡UFF! como último disco. Si un disco tiene tapa y contratapa, se pasa de una a otra deslizando o con la flecha. Debajo de cada disco, «Escuchar en YouTube» (en Senanes y en los dos de Argos lleva a un solo tema y lo nombra). Si se suman Spotify u otras plataformas, se agregan en `escuchar` y la línea pasa a «Escuchar en YouTube y Spotify».
