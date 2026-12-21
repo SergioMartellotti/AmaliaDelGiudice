@@ -1,64 +1,94 @@
-import { useCallback, useEffect, useState } from 'react';
-import { MENU } from './data';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { PAGINAS } from './paginas';
+import { Enlace, ir, useRuta } from './rutas';
+import { useAparecer } from './aparecer';
 import Cabecera from './components/Cabecera';
-import Portada from './components/Portada';
+import Inicio from './components/Inicio';
 import Biografia from './components/Biografia';
-import Estrenos from './components/Estrenos';
+import Orquestas from './components/Orquestas';
 import Discos from './components/Discos';
 import Videos from './components/Videos';
 import Clases from './components/Clases';
 import Marcas from './components/Marcas';
 import Canas from './components/Canas';
-import Contacto from './components/Contacto';
 import Pie from './components/Pie';
 
-// Marca en el menú la sección que está en el medio de la pantalla.
-function useSeccionActual() {
-  const [actual, setActual] = useState(null);
-  useEffect(() => {
-    const ids = ['inicio', ...MENU.flatMap((m) => m.secciones)];
-    const delMenu = (id) => MENU.find((m) => m.secciones.includes(id))?.id ?? null;
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        entradas.forEach((e) => e.isIntersecting && setActual(delMenu(e.target.id)));
-      },
-      { rootMargin: '-50% 0px -50% 0px' },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observador.observe(el);
-    });
-    return () => observador.disconnect();
-  }, []);
-  return actual;
+const TITULO = 'Amalia Del Giudice, clarinetista';
+
+function NoEncontrada() {
+  return (
+    <section className="seccion" aria-labelledby="pagina-t">
+      <div className="contenedor">
+        <h1 id="pagina-t" className="titulo">
+          Esta página no existe
+        </h1>
+        <p className="intro">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+        <div className="acciones">
+          <Enlace className="boton" a="/">
+            Ir al inicio
+          </Enlace>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function App() {
-  const actual = useSeccionActual();
+  const { ruta, vez, atras } = useRuta();
+  const enInicio = ruta === '';
   const [pedido, setPedido] = useState(null);
+  const anterior = useRef(ruta);
+  const principal = useRef(null);
 
-  // Los botones de clases y cañas llevan al formulario con el motivo ya elegido.
-  const pedir = useCallback((motivo, mensaje) => {
-    setPedido({ motivo, mensaje, vez: Date.now() });
-    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
+  // Los botones de clases y equipamiento llevan al formulario de contacto (en el inicio) con el motivo ya elegido.
+  const pedir = useCallback(
+    (motivo, mensaje) => {
+      setPedido({ motivo, mensaje, vez: Date.now() });
+      if (enInicio) document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else ir('/#contacto');
+    },
+    [enInicio],
+  );
+
+  // Después de cada navegación: si hay #sección, va a esa sección; si cambió de página, arriba de todo.
+  // los bloques de cada página aparecen al llegar a ellos
+  useAparecer(principal, ruta);
+
+  useLayoutEffect(() => {
+    const cambioDePagina = anterior.current !== ruta;
+    anterior.current = ruta;
+    document.title = enInicio ? TITULO : `${PAGINAS[ruta] ?? 'Página no encontrada'} | Amalia Del Giudice`;
+    if (atras && !cambioDePagina) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const destino = id && document.getElementById(id);
+    // al cambiar de página el salto es inmediato; dentro del inicio, el desplazamiento suave de siempre
+    const behavior = cambioDePagina || vez === 0 ? 'instant' : 'smooth';
+    if (destino) destino.scrollIntoView({ behavior, block: 'start' });
+    else if (cambioDePagina) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (vez > 0) window.scrollTo({ top: 0, behavior: 'smooth' }); // el nombre del menú, ya en el inicio
+    // en una página nueva, el lector de pantalla y el teclado empiezan por su título
+    if (cambioDePagina && !destino) principal.current?.querySelector('h1')?.focus({ preventScroll: true });
+  }, [ruta, vez, atras, enInicio]);
+
+  let pagina;
+  if (enInicio) pagina = <Inicio pedido={pedido} />;
+  else if (ruta === 'biografia') pagina = <Biografia />;
+  else if (ruta === 'orquestas-y-ensambles') pagina = <Orquestas />;
+  else if (ruta === 'discos') pagina = <Discos />;
+  else if (ruta === 'videos') pagina = <Videos />;
+  else if (ruta === 'clases') pagina = <Clases onPedir={pedir} />;
+  else if (ruta === 'marcas') pagina = <Marcas />;
+  else if (ruta === 'equipamiento') pagina = <Canas onPedir={pedir} />;
+  else pagina = <NoEncontrada />;
 
   return (
     <>
-      <a className="saltar" href="#biografia">
+      <a className="saltar" href="#contenido">
         Ir al contenido
       </a>
-      <Cabecera actual={actual} />
-      <main>
-        <Portada />
-        <Biografia />
-        <Estrenos />
-        <Discos />
-        <Videos />
-        <Clases onPedir={pedir} />
-        <Marcas />
-        <Canas onPedir={pedir} />
-        <Contacto pedido={pedido} />
+      <Cabecera actual={ruta} />
+      <main id="contenido" ref={principal} tabIndex={-1}>
+        {pagina}
       </main>
       <Pie />
     </>

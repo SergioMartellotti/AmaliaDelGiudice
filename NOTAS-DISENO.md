@@ -9,6 +9,8 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
 
 ## Estructura
 
+**Rama `rutas`:** el sitio se divide en páginas, cada una con su ítem en el menú: Biografía, Orquestas y ensambles (con los estrenos), Discos, Videos, Clases, Marcas y Equipamiento (cañas y boquillas). Contacto es el formulario del final del inicio, y los botones de Clases y Equipamiento llevan ahí con el motivo ya elegido. El inicio es la portada y un resumen de todo, con links a cada página: el primer párrafo de la biografía, los cuatro últimos discos, un video, los logos de las marcas (de sus webs oficiales, en `public/img/marcas/`), clases y equipamiento, y el contacto. Con ocho ítems, el menú pasa al botón «Menú» por debajo de 1160 px. Las páginas están en `src/paginas.js`; al publicar, `vite.config.js` crea una carpeta por página para que GitHub Pages las abra directo, y `404.html` para cualquier otra dirección.
+
 1. **Menú superior fijo:** el nombre a la izquierda y las secciones a la derecha. En celular, un botón «Menú» despliega la lista.
 2. **Portada en dos mitades:**
    - a la izquierda, el nombre, «Clarinetista», una frase, dos botones y el último disco;

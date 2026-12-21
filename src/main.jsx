@@ -5,6 +5,9 @@ import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '@fontsource-variable/instrument-sans/standard.css';
 import './styles.css';
 import App from './App';
+import { prepararMovimiento } from './aparecer';
+
+prepararMovimiento();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

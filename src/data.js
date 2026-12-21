@@ -2,14 +2,16 @@
 // y su canal de YouTube); lo que falta confirmar con ella está marcado con "PROVISORIO".
 
 // Menú superior. "seccion" son las secciones de la página que marcan ese enlace como el actual.
+// Cada ítem lleva a su página ("id" es su dirección: /biografia). Contacto es el formulario del final del inicio.
 export const MENU = [
-  { id: 'biografia', nombre: 'Biografía', secciones: ['biografia', 'estrenos'] },
-  { id: 'discos', nombre: 'Discos', secciones: ['discos'] },
-  { id: 'videos', nombre: 'Videos', secciones: ['videos'] },
-  { id: 'clases', nombre: 'Clases', secciones: ['clases'] },
-  { id: 'marcas', nombre: 'Marcas', secciones: ['marcas'] },
-  { id: 'canas', nombre: 'Cañas', secciones: ['canas'] },
-  { id: 'contacto', nombre: 'Contacto', secciones: ['contacto'] },
+  { id: 'biografia', nombre: 'Biografía', a: '/biografia' },
+  { id: 'orquestas-y-ensambles', nombre: 'Orquestas y ensambles', a: '/orquestas-y-ensambles' },
+  { id: 'discos', nombre: 'Discos', a: '/discos' },
+  { id: 'videos', nombre: 'Videos', a: '/videos' },
+  { id: 'clases', nombre: 'Clases', a: '/clases' },
+  { id: 'marcas', nombre: 'Marcas', a: '/marcas' },
+  { id: 'equipamiento', nombre: 'Equipamiento', a: '/equipamiento' },
+  { id: 'contacto', nombre: 'Contacto', a: '/#contacto' },
 ];
 
 export const REDES = [
@@ -32,6 +34,7 @@ export const ENSAMBLES = [
   { nombre: 'Quinteto y Ensamble de Clarinetes de Buenos Aires', rol: 'Ensambles de clarinetes', cuando: 'Fundadora y directora' },
 ];
 
+// "enInicio": los cuatro discos que se muestran en el inicio (Senanes no, porque Amalia toca un solo tema).
 // Las tapas van en public/img/discos/ como <foto>-320.jpg y <foto>-<ancho>.jpg.
 // "escuchar" lista dónde está el disco (YouTube, Spotify…); "tema" si lleva a un solo tema y no al disco entero.
 // "tipo: 'Single'" lo marca como single y lo saltea como «Último disco» en la portada.
@@ -39,6 +42,7 @@ export const ENSAMBLES = [
 export const DISCOS = [
   {
     titulo: '¡UFF!',
+    enInicio: true,
     anio: '2023',
     con: 'Torre7 Ensamble',
     tapa: { foto: 'uff', ancho: 640 },
@@ -46,6 +50,7 @@ export const DISCOS = [
   },
   {
     titulo: 'Tango Ballet',
+    enInicio: true,
     tipo: 'Single',
     anio: '2024',
     con: 'Torre7 Ensamble',
@@ -61,6 +66,7 @@ export const DISCOS = [
   },
   {
     titulo: '5 esquinas porteñas y otras músicas con clarinete',
+    enInicio: true,
     anio: '2017',
     con: 'Con Fernando Lerman y el Quinteto de Clarinetes de Buenos Aires',
     tapa: { foto: 'cinco-esquinas', ancho: 500 },
@@ -77,6 +83,7 @@ export const DISCOS = [
   // PROVISORIO: el año del CD 2; las fuentes de la biografía dicen «1997 y 2000» para los dos.
   {
     titulo: 'Quinteto de Vientos Argos',
+    enInicio: true,
     anio: '2000',
     con: 'Ligeti, Gandini, Françaix, Ibert y Arnold. Colección Revista Clásica',
     tapa: { foto: 'argos-revista-clasica', ancho: 640 },
@@ -134,15 +141,18 @@ export const CLASES = [
   },
 ];
 
+// "logo": el archivo en public/img/marcas/, tomado de la web oficial de cada marca y pasado al color de la tinta.
 export const MARCAS = [
   {
     marca: 'Henri Selmer Paris',
+    logo: { archivo: 'selmer.svg', ancho: 97, alto: 70 },
     rol: 'Artista Selmer',
     enlace: 'https://www.selmer.fr/en-int/blogs/artistes/amalia-del-giudice',
     texto: 'Forma parte del grupo de artistas de la casa francesa de instrumentos de viento.',
   },
   {
     marca: 'BG France',
+    logo: { archivo: 'bg.svg', ancho: 114, alto: 114 },
     rol: 'Artista BG',
     enlace: 'https://bgfrance.com/es/blog/amalia-del-giudice-n92',
     cita: 'Hace treinta años que uso las abrazaderas BG.',
@@ -150,6 +160,7 @@ export const MARCAS = [
   },
   {
     marca: 'D’Addario Woodwinds',
+    logo: { archivo: 'daddario.svg', ancho: 438, alto: 88 },
     rol: 'Especialista de producto para América Latina',
     texto: 'Fue maestra de la Academia D’Addario en 2021 y 2022.',
   },

@@ -5,9 +5,9 @@ export default function Marcas() {
   return (
     <section id="marcas" className="seccion" aria-labelledby="marcas-t">
       <div className="contenedor">
-        <h2 id="marcas-t" className="titulo">
+        <h1 id="marcas-t" className="titulo" tabIndex={-1}>
           Marcas que representa
-        </h2>
+        </h1>
         <p className="intro">Toca con instrumento Selmer, abrazaderas BG y cañas D’Addario, y representa a las tres casas.</p>
         <div className="marcas-par">
           {/* Foto de Amalia publicada por BG France. Pedirle el original y el nombre del fotógrafo. */}
@@ -24,7 +24,7 @@ export default function Marcas() {
           <ul className="marcas">
             {MARCAS.map((m) => (
               <li key={m.marca} className="marca">
-                <h3 className="marca__nombre">{m.marca}</h3>
+                <h2 className="marca__nombre">{m.marca}</h2>
                 <p className="marca__rol">{m.rol}</p>
                 {m.cita && <blockquote className="marca__cita">«{m.cita}»</blockquote>}
                 <p className="marca__texto">{m.texto}</p>

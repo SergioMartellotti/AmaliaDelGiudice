@@ -37,9 +37,9 @@ export default function Discos() {
   return (
     <section id="discos" className="seccion" aria-labelledby="discos-t">
       <div className="contenedor">
-        <h2 id="discos-t" className="titulo">
+        <h1 id="discos-t" className="titulo" tabIndex={-1}>
           Discografía
-        </h2>
+        </h1>
         <p className="intro">
           Grabaciones con Torre7 Ensamble, el Trío Sine Nomine y el Quinteto de Vientos ARGOS, y obras de Gabriel Senanes y
           Fernando Lerman.
@@ -48,7 +48,7 @@ export default function Discos() {
           {DISCOS.map((d) => (
             <li key={`${d.titulo} ${d.anio}`} className="disco">
               <Tapa disco={d} />
-              <h3 className="disco__titulo">{d.titulo}</h3>
+              <h2 className="disco__titulo">{d.titulo}</h2>
               <p className="disco__dato">{d.con}</p>
               <p className="disco__anio">{d.tipo ? `${d.tipo}, ${d.anio}` : d.anio}</p>
               <Escuchar disco={d} />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MENU } from '../data';
+import { Enlace } from '../rutas';
 
 export default function Cabecera({ actual }) {
   const [abierto, setAbierto] = useState(false);
@@ -7,7 +8,7 @@ export default function Cabecera({ actual }) {
   useEffect(() => {
     if (!abierto) return;
     const cerrar = (e) => e.key === 'Escape' && setAbierto(false);
-    const ancho = () => window.innerWidth >= 900 && setAbierto(false);
+    const ancho = () => window.innerWidth >= 1160 && setAbierto(false);
     window.addEventListener('keydown', cerrar);
     window.addEventListener('resize', ancho);
     return () => {
@@ -19,9 +20,9 @@ export default function Cabecera({ actual }) {
   return (
     <header className={`cabecera${abierto ? ' is-abierto' : ''}`}>
       <div className="cabecera__fila">
-        <a className="cabecera__nombre" href="#inicio" onClick={() => setAbierto(false)}>
+        <Enlace className="cabecera__nombre" a="/" onClick={() => setAbierto(false)}>
           Amalia Del Giudice
-        </a>
+        </Enlace>
         <button
           type="button"
           className="cabecera__boton"
@@ -35,13 +36,13 @@ export default function Cabecera({ actual }) {
           <ul>
             {MENU.map((m) => (
               <li key={m.id}>
-                <a
-                  href={`#${m.id}`}
-                  aria-current={actual === m.id ? 'location' : undefined}
+                <Enlace
+                  a={m.a}
+                  aria-current={actual === m.id ? 'page' : undefined}
                   onClick={() => setAbierto(false)}
                 >
                   {m.nombre}
-                </a>
+                </Enlace>
               </li>
             ))}
           </ul>

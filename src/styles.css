@@ -16,6 +16,13 @@
   --ancho: 1200px;
   --pad: clamp(20px, 5vw, 64px);
   --cabecera: 72px;
+  --arriba: clamp(40px, 4.5vw, 60px); /* aire entre la cabecera y el título de cada página */
+
+  /* movimiento: una sola curva (sale rápido y frena suave) y tres duraciones para todo el sitio */
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --rapido: 160ms;
+  --medio: 280ms;
+  --lento: 800ms;
 }
 
 *,
@@ -104,6 +111,11 @@ a {
   top: 12px;
 }
 
+/* el título de cada página recibe el foco al llegar a ella (para teclado y lectores de pantalla), sin recuadro */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 /* ---------- estructura ---------- */
 
 .contenedor {
@@ -115,8 +127,13 @@ a {
 .seccion {
   --aire: clamp(80px, 10vw, 128px);
   padding-block: var(--aire);
-  /* al saltar desde el menú, el título queda a 32px de la cabecera (no a todo el relleno de la sección) */
-  scroll-margin-top: calc(var(--cabecera) + 32px - var(--aire));
+  /* al saltar desde el menú (Contacto), el título queda a la misma distancia de la cabecera que en las páginas */
+  scroll-margin-top: calc(var(--cabecera) + 1px + var(--arriba) - var(--aire)); /* 1px: la línea de la cabecera */
+}
+
+/* en las páginas aparte, el título arranca más cerca de la cabecera */
+main > .seccion:first-child {
+  padding-top: var(--arriba);
 }
 
 .seccion--gris {
@@ -182,7 +199,15 @@ a {
   font: 600 0.9375rem/1 var(--sans);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    scale var(--rapido) var(--curva);
+}
+
+.boton:active {
+  scale: 0.97;
 }
 
 .boton:hover {
@@ -280,6 +305,7 @@ a {
   font-weight: 500;
   text-decoration: none;
   transition: color 0.2s;
+  white-space: nowrap;
 }
 
 .menu a:hover {
@@ -297,13 +323,18 @@ a {
 
 /* la portada ocupa el mismo ancho que las demás secciones; la foto va de arriba abajo y se recorta a los costados */
 .portada {
+  /* alto de la portada: la pantalla menos la cabecera, pero nunca más de 920px (en pantallas muy altas
+     la foto no se estira de arriba abajo) */
+  --alto-portada: min(calc(100svh - var(--cabecera)), 920px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: clamp(40px, 5vw, 80px);
   max-width: calc(var(--ancho) + 2 * var(--pad));
-  min-height: calc(100svh - var(--cabecera));
+  min-height: var(--alto-portada);
   margin-inline: auto;
   padding-inline: var(--pad);
+  /* al tocar el nombre en el menú, la página vuelve arriba del todo (la cabecera no tapa la portada) */
+  scroll-margin-top: calc(var(--cabecera) + 1px); /* + la línea de abajo de la cabecera */
 }
 
 .portada__texto {
@@ -372,7 +403,6 @@ a {
   position: relative;
   min-height: 100%;
   overflow: hidden;
-  background: #120f10;
 }
 
 /* la imagen mide media pantalla de ancho, como cuando llegaba al borde: Amalia se ve del mismo tamaño
@@ -381,11 +411,110 @@ a {
   position: absolute;
   top: 0;
   left: 50%;
-  width: max(100%, 50vw);
+  /* 1.07: la proporción que tiene en una pantalla común (1860 × 940), para que Amalia no se agrande de más */
+  width: max(100%, min(50vw, var(--alto-portada) * 1.07));
   max-width: none;
   height: 100%;
   /* un poco más de la mitad: Amalia está algo corrida a la derecha en la foto */
   translate: -51.5% 0;
+}
+
+/* ---------- inicio: resúmenes que llevan a cada página ---------- */
+
+/* título a la izquierda y el texto a la derecha */
+.resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.resumen__texto {
+  max-width: 38em;
+  margin-top: 1.1em;
+  color: var(--suave);
+}
+
+.resumen__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 28px;
+}
+
+.resumen__enlaces .enlace,
+.ofrece__item .enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* las tapas del inicio llevan a la discografía */
+.disco__enlace {
+  display: block;
+  text-decoration: none;
+}
+
+.disco__enlace .tapa img {
+  transition: scale 0.4s ease;
+}
+
+.disco__enlace:hover .tapa img {
+  scale: 1.03;
+}
+
+.disco__enlace:hover .disco__titulo {
+  color: var(--bordo);
+}
+
+/* clases y equipamiento, uno al lado del otro */
+.ofrece {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(40px, 6vw, 88px);
+}
+
+.ofrece__item .intro {
+  margin-bottom: 20px;
+}
+
+/* los logos de las marcas, en tres celdas iguales */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 48px;
+  border-block: 1px solid var(--linea);
+}
+
+.logos li + li {
+  border-left: 1px solid var(--linea);
+}
+
+.logos__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  padding: 40px 24px 28px;
+  text-align: center;
+}
+
+.logos__img {
+  width: auto;
+  height: 76px;
+}
+
+/* el de D'Addario es una palabra sola: más bajo, para que pese lo mismo que los otros dos */
+.logos__img--daddario {
+  height: 34px;
+  margin-block: auto;
+}
+
+.logos__rol {
+  color: var(--suave);
+  font-size: 0.875rem;
 }
 
 /* ---------- biografía ---------- */
@@ -411,6 +540,17 @@ a {
 
 .bio__foto {
   aspect-ratio: 4 / 5;
+}
+
+.bio__seguir {
+  margin-top: 2em;
+}
+
+/* en la página de orquestas y ensambles va primero, sin la línea de arriba */
+.conjuntos.conjuntos--pagina {
+  margin-top: 48px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* orquestas y ensambles: franja propia debajo de la biografía, con la foto de AKor Trío */
@@ -656,6 +796,45 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* inicio: un solo video, grande, con su título al costado */
+.destacado {
+  margin-top: 48px;
+}
+
+.video--grande {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(32px, 4vw, 56px);
+}
+
+.video--grande .video__marco {
+  grid-row: 1 / 3;
+}
+
+.video--grande .video__titulo {
+  align-self: end;
+  margin-top: 0;
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.video--grande .video__dato {
+  margin-top: 10px;
+}
+
+@media (max-width: 899px) {
+  .video--grande {
+    display: block;
+  }
+
+  .video--grande .video__titulo {
+    margin-top: 18px;
+    font-size: 1.375rem;
+  }
 }
 
 .videos {
@@ -1276,6 +1455,8 @@ html:has(.catalogo[open]) {
 /* ---------- pie ---------- */
 
 .pie {
+  /* separa el pie de la página de videos, que también es oscura */
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-block: 64px 32px;
   background: var(--tinta);
   color: var(--blanco);
@@ -1358,11 +1539,8 @@ html:has(.catalogo[open]) {
 
 /* ---------- menos de 900 px: menú desplegable y una columna ---------- */
 
-@media (max-width: 899px) {
-  :root {
-    --cabecera: 64px;
-  }
-
+/* con ocho ítems el menú no entra en una línea por debajo de 1160 px: ahí pasa al botón «Menú» */
+@media (max-width: 1159px) {
   .cabecera__boton {
     display: inline-flex;
     align-items: center;
@@ -1376,8 +1554,15 @@ html:has(.catalogo[open]) {
     cursor: pointer;
   }
 
+  /* el menú baja apenas y se aclara al abrirse; se cierra más rápido de lo que se abre */
   .menu {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity var(--rapido) ease-in,
+      translate var(--rapido) ease-in,
+      visibility 0s var(--rapido);
     position: absolute;
     top: 100%;
     left: 0;
@@ -1389,8 +1574,27 @@ html:has(.catalogo[open]) {
   }
 
   .cabecera.is-abierto .menu {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--medio) var(--curva),
+      translate var(--medio) var(--curva),
+      visibility 0s;
   }
+
+  /* los ítems llegan uno tras otro */
+  .cabecera.is-abierto .menu li {
+    animation: aparecer var(--medio) var(--curva) backwards;
+  }
+
+  .cabecera.is-abierto .menu li:nth-child(2) { animation-delay: 30ms; }
+  .cabecera.is-abierto .menu li:nth-child(3) { animation-delay: 60ms; }
+  .cabecera.is-abierto .menu li:nth-child(4) { animation-delay: 90ms; }
+  .cabecera.is-abierto .menu li:nth-child(5) { animation-delay: 120ms; }
+  .cabecera.is-abierto .menu li:nth-child(6) { animation-delay: 150ms; }
+  .cabecera.is-abierto .menu li:nth-child(7) { animation-delay: 180ms; }
+  .cabecera.is-abierto .menu li:nth-child(8) { animation-delay: 210ms; }
 
   .menu ul {
     flex-direction: column;
@@ -1409,6 +1613,12 @@ html:has(.catalogo[open]) {
 
   .menu a[aria-current] {
     text-decoration: none;
+  }
+}
+
+@media (max-width: 899px) {
+  :root {
+    --cabecera: 64px;
   }
 
   .portada {
@@ -1441,6 +1651,8 @@ html:has(.catalogo[open]) {
   .bio,
   .conjuntos,
   .estrenos,
+  .resumen,
+  .ofrece,
   .par,
   .contacto,
   .marcas-par,
@@ -1455,6 +1667,26 @@ html:has(.catalogo[open]) {
 
   .videos {
     grid-template-columns: 1fr;
+  }
+
+  /* en el celular siguen las tres en fila, más chicas, sin el texto de abajo */
+  .logos__marca {
+    justify-content: center;
+    padding: 28px 10px;
+  }
+
+  .logos__img {
+    height: 52px;
+  }
+
+  .logos__img--daddario {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+  }
+
+  .logos__rol {
+    display: none;
   }
 
   .tienda__cabeza,
@@ -1525,11 +1757,83 @@ html:has(.catalogo[open]) {
   }
 }
 
+/* ---------- movimiento ---------- */
+
+/* Los bloques aparecen subiendo apenas y aclarándose, uno tras otro (src/aparecer.js decide cuáles y cuándo).
+   Solo con la clase «anima», que no se pone si el sistema pide reducir el movimiento. */
+.anima [data-aparecer]:not(.visible) {
+  opacity: 0;
+}
+
+.anima [data-aparecer].visible {
+  animation: aparecer var(--lento) var(--curva) backwards;
+  animation-delay: var(--retraso, 0ms);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* Entrada de la portada, solo al abrir el sitio: el texto sube línea por línea y la foto se asienta. */
+.entrada .portada__nombre,
+.entrada .portada__oficio,
+.entrada .portada__bajada,
+.entrada .portada .acciones,
+.entrada .portada__disco {
+  animation: aparecer 900ms var(--curva) backwards;
+}
+
+.entrada .portada__nombre {
+  animation-delay: 150ms;
+}
+
+.entrada .portada__oficio {
+  animation-delay: 300ms;
+}
+
+.entrada .portada__bajada {
+  animation-delay: 420ms;
+}
+
+.entrada .portada .acciones {
+  animation-delay: 540ms;
+}
+
+.entrada .portada__disco {
+  animation-delay: 660ms;
+}
+
+/* la foto espera a estar cargada: hasta entonces no se ve nada (ni un marco vacío) */
+.entrada .portada__foto:not([data-cargada]) img {
+  opacity: 0;
+}
+
+.entrada .portada__foto[data-cargada] img {
+  animation: asentarse 1600ms var(--curva) backwards;
+}
+
+@keyframes asentarse {
+  from {
+    opacity: 0;
+    scale: 1.05;
+  }
+}
+
+/* el apellido entra un instante después del nombre */
+.entrada .portada__nombre span {
+  animation: aparecer 900ms var(--curva) 260ms backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
   }
 }

@@ -15,9 +15,9 @@ export default function Clases({ onPedir }) {
           sizes="(max-width: 899px) 100vw, 45vw"
         />
         <div>
-          <h2 id="clases-t" className="titulo">
+          <h1 id="clases-t" className="titulo" tabIndex={-1}>
             Clases
-          </h2>
+          </h1>
           <p className="intro">
             Clases particulares, masterclasses en festivales y congresos, y ensambles de clarinetes con estudiantes.
           </p>
