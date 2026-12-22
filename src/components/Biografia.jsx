@@ -4,17 +4,26 @@ import { Enlace } from '../rutas';
 const DESTACADO =
   'Amalia Del Giudice es solista adjunta de clarinete de la Orquesta Estable del Teatro Argentino de La Plata. Entre 1992 y 2016 fue solista de la Banda Sinfónica de la Ciudad de Buenos Aires.';
 
-// En el inicio: el primer párrafo de la biografía y el paso a las dos páginas.
+// En el inicio: la foto en la orquesta, el primer párrafo de la biografía y el paso a las dos páginas.
 export function BiografiaResumen() {
   return (
     <section id="biografia" className="seccion seccion--gris" aria-labelledby="biografia-t">
       <div className="contenedor resumen">
-        <h2 id="biografia-t" className="titulo">
-          Biografía
-        </h2>
-        <div>
+        <Foto
+          base="amalia-orquesta"
+          className="resumen__foto"
+          alt="Amalia Del Giudice con dos compañeros de la fila de clarinetes en el escenario, junto a la partitura de Carmina Burana"
+          ancho={1440}
+          alto={1920}
+          sizes="(max-width: 899px) 100vw, 40vw"
+          posicion="50% 35%"
+        />
+        <div className="resumen__texto">
+          <h2 id="biografia-t" className="titulo">
+            Biografía
+          </h2>
           <p className="bio__destacado">{DESTACADO}</p>
-          <p className="resumen__texto">
+          <p className="resumen__mas">
             Primer Premio por unanimidad de la École Normale de Musique de Paris, solista con orquestas de cuatro países
             y fundadora de Torre7 Ensamble.
           </p>

@@ -2,3 +2,7 @@
 node_modules/
 # la versión compilada la arma GitHub Actions al publicar
 dist/
+# referencias que el sitio no usa
+material/
+# configuración local de Claude
+.claude/

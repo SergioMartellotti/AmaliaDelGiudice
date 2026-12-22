@@ -41,7 +41,7 @@ export default function Discos() {
           Discografía
         </h1>
         <p className="intro">
-          Grabaciones con Torre7 Ensamble, el Trío Sine Nomine y el Quinteto de Vientos ARGOS, y obras de Gabriel Senanes y
+          Grabaciones con Torre7 Ensamble, el Trío Sine Nomine y el Quinteto de Vientos Argos, y obras de Gabriel Senanes y
           Fernando Lerman.
         </p>
         <ul className="discos">

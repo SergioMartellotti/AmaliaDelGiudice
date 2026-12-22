@@ -155,7 +155,7 @@ export default function Canas({ onPedir }) {
   };
 
   return (
-    <section id="equipamiento" className="seccion" aria-labelledby="canas-t">
+    <section id="equipamiento" className="seccion seccion--gris" aria-labelledby="canas-t">
       <div className="contenedor">
         <div className="tienda__cabeza">
           <div>

@@ -1,6 +1,8 @@
 import Foto from './Foto';
 import { MARCAS } from '../data';
 
+const LOGOS = `${import.meta.env.BASE_URL}img/marcas/`;
+
 export default function Marcas() {
   return (
     <section id="marcas" className="seccion" aria-labelledby="marcas-t">
@@ -24,6 +26,15 @@ export default function Marcas() {
           <ul className="marcas">
             {MARCAS.map((m) => (
               <li key={m.marca} className="marca">
+                {/* el nombre va escrito debajo: el logo no se lee dos veces */}
+                <img
+                  className={`marca__logo marca__logo--${m.logo.archivo.replace('.svg', '')}`}
+                  src={`${LOGOS}${m.logo.archivo}`}
+                  alt=""
+                  width={m.logo.ancho}
+                  height={m.logo.alto}
+                  loading="lazy"
+                />
                 <h2 className="marca__nombre">{m.marca}</h2>
                 <p className="marca__rol">{m.rol}</p>
                 {m.cita && <blockquote className="marca__cita">«{m.cita}»</blockquote>}

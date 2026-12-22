@@ -283,6 +283,9 @@ main > .seccion:first-child {
 }
 
 .cabecera__nombre {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font: 500 1.375rem/1 var(--serif);
   text-decoration: none;
   white-space: nowrap;
@@ -421,15 +424,23 @@ main > .seccion:first-child {
 
 /* ---------- inicio: resúmenes que llevan a cada página ---------- */
 
-/* título a la izquierda y el texto a la derecha */
+/* la foto en la orquesta a la izquierda y el texto a la derecha */
 .resumen {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 24px clamp(40px, 6vw, 88px);
-  align-items: start;
+  gap: 40px clamp(40px, 6vw, 88px);
+  align-items: center;
 }
 
-.resumen__texto {
+.resumen__foto {
+  aspect-ratio: 4 / 5;
+}
+
+.resumen__texto .bio__destacado {
+  margin-top: 32px;
+}
+
+.resumen__mas {
   max-width: 38em;
   margin-top: 1.1em;
   color: var(--suave);
@@ -476,6 +487,27 @@ main > .seccion:first-child {
 
 .ofrece__item .intro {
   margin-bottom: 20px;
+}
+
+.ofrece__imagen {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+/* tres cajas de cañas sobre blanco, como en la página de equipamiento */
+.ofrece__productos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5%;
+  padding: 6% 7%;
+  background: var(--blanco);
+}
+
+.ofrece__productos img {
+  width: 100%;
+  height: auto;
 }
 
 /* los logos de las marcas, en tres celdas iguales */
@@ -539,7 +571,15 @@ main > .seccion:first-child {
 }
 
 .bio__foto {
+  align-self: start;
   aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 900px) {
+  .bio__foto {
+    position: sticky;
+    top: calc(var(--cabecera) + 32px);
+  }
 }
 
 .bio__seguir {
@@ -806,16 +846,21 @@ main > .seccion:first-child {
 .video--grande {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr auto auto 1fr;
   column-gap: clamp(32px, 4vw, 56px);
 }
 
 .video--grande .video__marco {
-  grid-row: 1 / 3;
+  grid-row: 1 / -1;
+}
+
+.video--grande .video__titulo,
+.video--grande .video__dato {
+  grid-column: 2;
 }
 
 .video--grande .video__titulo {
-  align-self: end;
+  grid-row: 2;
   margin-top: 0;
   font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
   line-height: 1.25;
@@ -823,6 +868,7 @@ main > .seccion:first-child {
 }
 
 .video--grande .video__dato {
+  grid-row: 3;
   margin-top: 10px;
 }
 
@@ -977,13 +1023,24 @@ main > .seccion:first-child {
 }
 
 .marca {
-  padding-top: 24px;
-  border-top: 2px solid var(--tinta);
+  padding-top: 32px;
+  border-top: 1px solid var(--linea);
 }
 
 .marca:first-child {
   padding-top: 0;
   border-top: 0;
+}
+
+.marca__logo {
+  width: auto;
+  height: 52px;
+  margin-bottom: 20px;
+}
+
+/* D'Addario es una palabra sola: más bajo, para que pese lo mismo que los otros dos */
+.marca__logo--daddario {
+  height: 24px;
 }
 
 .marca__nombre {
@@ -1196,6 +1253,14 @@ html:has(.catalogo[open]) {
   height: 100%;
   object-fit: contain;
   animation: catalogo-aparece 0.3s ease-out;
+}
+
+.catalogo[open] {
+  animation: aparecer var(--medio) var(--curva);
+}
+
+.catalogo[open]::backdrop {
+  animation: catalogo-aparece var(--medio) ease-out;
 }
 
 @keyframes catalogo-aparece {
@@ -1464,8 +1529,8 @@ html:has(.catalogo[open]) {
 
 .pie__fila {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto;
-  gap: 32px 48px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 32px clamp(48px, 7vw, 112px);
   align-items: start;
 }
 
@@ -1480,16 +1545,17 @@ html:has(.catalogo[open]) {
 }
 
 .pie__menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: 48px;
 }
 
 .pie__menu a,
 .pie__redes a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   font-size: 0.9375rem;
   text-decoration: none;
 }
@@ -1501,8 +1567,7 @@ html:has(.catalogo[open]) {
 }
 
 .pie__redes {
-  display: flex;
-  gap: 0 24px;
+  display: grid;
 }
 
 .pie__base {
@@ -1648,6 +1713,10 @@ html:has(.catalogo[open]) {
     translate: -50% 0;
   }
 
+  .resumen__foto {
+    aspect-ratio: 3 / 2;
+  }
+
   .bio,
   .conjuntos,
   .estrenos,
@@ -1655,8 +1724,7 @@ html:has(.catalogo[open]) {
   .ofrece,
   .par,
   .contacto,
-  .marcas-par,
-  .pie__fila {
+  .marcas-par {
     grid-template-columns: 1fr;
   }
 
@@ -1667,6 +1735,25 @@ html:has(.catalogo[open]) {
 
   .videos {
     grid-template-columns: 1fr;
+  }
+
+  /* en el celular el inicio va más corto: clases y equipamiento, sin imagen */
+  .ofrece__imagen {
+    display: none;
+  }
+
+  .pie__fila {
+    grid-template-columns: 1fr;
+  }
+
+  .pie__menu {
+    column-gap: 32px;
+  }
+
+  .pie__redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
   }
 
   /* en el celular siguen las tres en fila, más chicas, sin el texto de abajo */

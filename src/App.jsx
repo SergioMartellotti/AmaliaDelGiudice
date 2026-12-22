@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { PAGINAS } from './paginas';
+import { PAGINAS, SITIO } from './paginas';
 import { Enlace, ir, useRuta } from './rutas';
 import { useAparecer } from './aparecer';
 import Cabecera from './components/Cabecera';
@@ -12,8 +12,6 @@ import Clases from './components/Clases';
 import Marcas from './components/Marcas';
 import Canas from './components/Canas';
 import Pie from './components/Pie';
-
-const TITULO = 'Amalia Del Giudice, clarinetista';
 
 function NoEncontrada() {
   return (
@@ -50,14 +48,16 @@ export default function App() {
     [enInicio],
   );
 
-  // Después de cada navegación: si hay #sección, va a esa sección; si cambió de página, arriba de todo.
   // los bloques de cada página aparecen al llegar a ellos
   useAparecer(principal, ruta);
 
+  // Después de cada navegación: si hay #sección, va a esa sección; si cambió de página, arriba de todo.
   useLayoutEffect(() => {
     const cambioDePagina = anterior.current !== ruta;
     anterior.current = ruta;
-    document.title = enInicio ? TITULO : `${PAGINAS[ruta] ?? 'Página no encontrada'} | Amalia Del Giudice`;
+    const pagina = PAGINAS[ruta];
+    document.title = enInicio ? SITIO.titulo : `${pagina?.titulo ?? 'Página no encontrada'} | Amalia Del Giudice`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', pagina?.descripcion ?? SITIO.descripcion);
     if (atras && !cambioDePagina) return;
     const id = decodeURIComponent(window.location.hash.slice(1));
     const destino = id && document.getElementById(id);

@@ -1,9 +1,10 @@
 import Portada from './Portada';
+import Foto from './Foto';
 import Tapa from './Tapa';
 import Contacto from './Contacto';
 import { BiografiaResumen } from './Biografia';
 import { VideoDestacado } from './Videos';
-import { DISCOS, MARCAS } from '../data';
+import { CANAS, DISCOS, MARCAS } from '../data';
 import { Enlace } from '../rutas';
 
 const LOGOS = `${import.meta.env.BASE_URL}img/marcas/`;
@@ -43,6 +44,15 @@ function Ofrece() {
     <section id="clases-y-equipamiento" className="seccion seccion--gris" aria-label="Clases y equipamiento">
       <div className="contenedor ofrece">
         <div className="ofrece__item">
+          {/* PROVISORIO: la misma foto de Wikimedia Commons que en Clases, hasta tener una de Amalia dando clase. */}
+          <Foto
+            base="partitura"
+            className="ofrece__imagen"
+            alt=""
+            ancho={1280}
+            alto={853}
+            sizes="(max-width: 899px) 100vw, 45vw"
+          />
           <h2 className="titulo">Clases</h2>
           <p className="intro">
             Clases particulares, masterclasses en festivales y congresos, y ensambles de clarinetes con estudiantes.
@@ -52,6 +62,11 @@ function Ofrece() {
           </Enlace>
         </div>
         <div className="ofrece__item">
+          <span className="ofrece__imagen ofrece__productos" aria-hidden="true">
+            {CANAS.slice(0, 3).map((c) => (
+              <img key={c.nombre} src={c.foto} alt="" width="640" height="640" loading="lazy" />
+            ))}
+          </span>
           <h2 className="titulo">Equipamiento</h2>
           <p className="intro">
             Cañas y boquillas D’Addario para clarinete, con asesoramiento para elegir las que van con tu instrumento.

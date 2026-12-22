@@ -9,7 +9,9 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
 
 ## Estructura
 
-**Rama `rutas`:** el sitio se divide en páginas, cada una con su ítem en el menú: Biografía, Orquestas y ensambles (con los estrenos), Discos, Videos, Clases, Marcas y Equipamiento (cañas y boquillas). Contacto es el formulario del final del inicio, y los botones de Clases y Equipamiento llevan ahí con el motivo ya elegido. El inicio es la portada y un resumen de todo, con links a cada página: el primer párrafo de la biografía, los cuatro últimos discos, un video, los logos de las marcas (de sus webs oficiales, en `public/img/marcas/`), clases y equipamiento, y el contacto. Con ocho ítems, el menú pasa al botón «Menú» por debajo de 1160 px. Las páginas están en `src/paginas.js`; al publicar, `vite.config.js` crea una carpeta por página para que GitHub Pages las abra directo, y `404.html` para cualquier otra dirección.
+El sitio se divide en páginas, cada una con su ítem en el menú: Biografía, Orquestas y ensambles (con los estrenos), Discos, Videos, Clases, Marcas y Equipamiento (cañas y boquillas). Contacto es el formulario del final del inicio, y los botones de Clases y Equipamiento llevan ahí con el motivo ya elegido. El inicio es la portada y un resumen de todo, con links a cada página: la foto en la orquesta con el primer párrafo de la biografía, cuatro discos, un video, los logos de las marcas (de sus webs oficiales, en `public/img/marcas/`), clases y equipamiento (cada uno con su imagen, que en el celular no va para que el inicio sea más corto) y el contacto. Con ocho ítems, el menú pasa al botón «Menú» por debajo de 1160 px. Las páginas están en `src/paginas.js`, cada una con su título y su descripción. Al publicar, `vite.config.js` crea una carpeta por página con ese título y esa descripción (los buscadores y las vistas previas de WhatsApp o redes los leen sin esperar a que cargue el sitio), `404.html` para cualquier otra dirección y `sitemap.xml` con todas las páginas.
+
+**Al compartir el sitio:** la vista previa usa `public/img/compartir.jpg` (1200 × 630): el nombre en Bodoni y el retrato de la portada. Si cambia el retrato, rehacerla con la misma composición. `index.html` también lleva los datos de Amalia para los buscadores (nombre, oficio, conjuntos y redes).
 
 1. **Menú superior fijo:** el nombre a la izquierda y las secciones a la derecha. En celular, un botón «Menú» despliega la lista.
 2. **Portada en dos mitades:**
@@ -20,8 +22,9 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
 5. **Discografía:** una grilla de tapas cuadradas, de a cuatro en compu. Tango Ballet figura como single, y la portada muestra ¡UFF! como último disco. Debajo de cada disco, «Escuchar en YouTube» (en Senanes y en los dos de Argos lleva a un solo tema y lo nombra). Si se suman Spotify u otras plataformas, se agregan en `escuchar` y la línea pasa a «Escuchar en YouTube y Spotify».
 6. **Videos:** cuatro videos reales: Huellas en el aire (Senanes), las obras de Lerman con Clariperú, Tango Ballet con Torre7 y el quinteto de Villa-Lobos. El reproductor de YouTube carga recién al tocar uno.
 7. **Clases.**
-8. **Marcas que representa:** Selmer, BG y D'Addario, con texto y sin logos dibujados. Selmer y BG enlazan a la página de Amalia en cada marca; D'Addario no tiene.
+8. **Marcas que representa:** Selmer, BG y D'Addario, cada una con su logo oficial sobre el nombre. Selmer y BG enlazan a la página de Amalia en cada marca; D'Addario no tiene.
 9. **Cañas y boquillas D'Addario:**
+   - la página va sobre gris, para que el recuadro y las tarjetas blancas se lean como tales;
    - un recuadro «¿No sabés cuál elegir?» para pedir asesoramiento;
    - dos tarjetas, «Cañas» y «Boquillas». Cada una abre un catálogo encima de la página (idea tomada del visor de Sonora);
    - en el catálogo se pasa de modelo con las flechas, el teclado, deslizando o con las miniaturas. Esc lo cierra;
@@ -29,7 +32,7 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
    - textos y durezas tomados de daddario.com;
    - cada «Consultar» cierra el catálogo y lleva al formulario con el producto ya escrito.
 10. **Contacto:** el formulario y las redes.
-11. **Pie oscuro.**
+11. **Pie oscuro:** el nombre, las secciones en dos columnas y las redes. En el celular, las redes van en una fila debajo.
 
 ## Paleta y tipos
 
@@ -52,7 +55,8 @@ Un sitio clásico de solista, en la línea de las referencias que pasó el clien
   - la foto en la orquesta, en Biografía, en 1440 × 1920 (la pasó el cliente);
   - AKor Trío, en Biografía: el afiche del concierto con los datos borrados. La versión entera, sin textos, está en `material/akor-trio-sin-texto.jpg`.
 - **De los productos:** las fotos oficiales de daddario.com, en `public/img/productos/`.
-- **Provisoria de Wikimedia Commons:** la partitura de Clases.
+- **Provisoria de Wikimedia Commons:** la partitura de Clases, que también se usa en el inicio.
+- **Para compartir:** `compartir.jpg` sale del retrato de la portada.
 
 ## Pendiente de Amalia
 

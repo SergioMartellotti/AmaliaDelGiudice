@@ -1,8 +1,8 @@
 // Contenido del sitio. Todo sale de fuentes públicas sobre Amalia (BG France, Selmer, ECpBA, su Instagram
 // y su canal de YouTube); lo que falta confirmar con ella está marcado con "PROVISORIO".
 
-// Menú superior. "seccion" son las secciones de la página que marcan ese enlace como el actual.
-// Cada ítem lleva a su página ("id" es su dirección: /biografia). Contacto es el formulario del final del inicio.
+// Menú superior: cada ítem lleva a su página ("id" es su dirección: /biografia).
+// Contacto es el formulario del final del inicio.
 export const MENU = [
   { id: 'biografia', nombre: 'Biografía', a: '/biografia' },
   { id: 'orquestas-y-ensambles', nombre: 'Orquestas y ensambles', a: '/orquestas-y-ensambles' },
