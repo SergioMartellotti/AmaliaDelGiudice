@@ -20,7 +20,7 @@ function paraPagina(html, { titulo, descripcion, url, buscable = true }) {
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
     // la foto de la portada se pide antes solo en el inicio, que es donde está
-    .replace(/\s*<link rel="preload"[^>]*>/, '');
+    .replace(/\s*<link rel="preload"[^>]*as="image"[^>]*>/, '');
   if (!buscable) {
     salida = salida
       .replace(/\s*<link rel="canonical"[^>]*>/, '')

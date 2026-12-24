@@ -1,40 +1,38 @@
 import Foto from './Foto';
+import Texto from './Texto';
+import { BIOGRAFIA } from '../data';
 import { Enlace } from '../rutas';
 
-const DESTACADO =
-  'Amalia Del Giudice es solista adjunta de clarinete de la Orquesta Estable del Teatro Argentino de La Plata. Entre 1992 y 2016 fue solista de la Banda Sinfónica de la Ciudad de Buenos Aires.';
+// Foto que pasó el cliente (Facebook, 1440 × 1920).
+const ORQUESTA = {
+  base: 'amalia-orquesta',
+  viaja: 'orquesta',
+  alt: 'Amalia Del Giudice, a la izquierda, con dos compañeros de la fila de clarinetes en el escenario',
+  ancho: 1440,
+  alto: 1920,
+};
 
-// En el inicio: la foto en la orquesta, el primer párrafo de la biografía y el paso a las dos páginas.
+// En el inicio: la foto en la orquesta, lo que la portada todavía no contó y el paso a las dos páginas.
 export function BiografiaResumen() {
   return (
-    <section id="biografia" className="seccion seccion--gris" aria-labelledby="biografia-t">
+    <section id="biografia" className="seccion" aria-labelledby="biografia-t">
       <div className="contenedor resumen">
-        <Foto
-          base="amalia-orquesta"
-          className="resumen__foto"
-          alt="Amalia Del Giudice con dos compañeros de la fila de clarinetes en el escenario, junto a la partitura de Carmina Burana"
-          ancho={1440}
-          alto={1920}
-          sizes="(max-width: 899px) 100vw, 40vw"
-          posicion="50% 35%"
-        />
+        <h2 id="biografia-t" className="titulo">
+          Biografía
+        </h2>
+        {/* el encuadre: desde apenas arriba del pelo hasta donde terminan los tres clarinetes */}
+        <Foto {...ORQUESTA} className="resumen__foto" sizes="(max-width: 899px) 100vw, (max-width: 1328px) 54vw, 660px" posicion="50% 44%" />
         <div className="resumen__texto">
-          <h2 id="biografia-t" className="titulo">
-            Biografía
-          </h2>
-          <p className="bio__destacado">{DESTACADO}</p>
-          <p className="resumen__mas">
-            Primer Premio por unanimidad de la École Normale de Musique de Paris, solista con orquestas de cuatro países
-            y fundadora de Torre7 Ensamble.
-          </p>
-          <ul className="resumen__enlaces">
+          <p className="resumen__destacado">{BIOGRAFIA.resumen}</p>
+          <p className="resumen__mas">{BIOGRAFIA.resumenMas}</p>
+          <ul className="enlaces">
             <li>
-              <Enlace className="enlace" a="/biografia">
+              <Enlace className="enlace enlace--solo" a="/biografia" lleva="orquesta">
                 Leer la biografía
               </Enlace>
             </li>
             <li>
-              <Enlace className="enlace" a="/orquestas-y-ensambles">
+              <Enlace className="enlace enlace--solo" a="/orquestas-y-ensambles">
                 Orquestas y ensambles
               </Enlace>
             </li>
@@ -48,47 +46,47 @@ export function BiografiaResumen() {
 export default function Biografia() {
   return (
     <section id="biografia" className="seccion" aria-labelledby="biografia-t">
-      <div className="contenedor">
+      <div className="contenedor bio">
         <h1 id="biografia-t" className="titulo" tabIndex={-1}>
           Biografía
         </h1>
+        <p className="bio__destacado">{BIOGRAFIA.destacado}</p>
 
-        <div className="bio">
-          <div className="bio__texto">
-            <p className="bio__destacado">{DESTACADO}</p>
-            <p>
-              Estudió en el Conservatorio Nacional Carlos López Buchardo con Eduardo Ihidoype, Mariano Frogioni y Luis
-              Rossi. Con una beca de la Fundación Antorchas se perfeccionó en París con Guy Deplus, y en 1994 obtuvo el
-              Primer Premio por unanimidad de la École Normale de Musique de Paris. En Francia ganó además la medalla de
-              oro de música de cámara en Montreuil.
-            </p>
-            <p>
-              Hizo cursos con Stanley Drucker, Milan Turkovic y el Amadeus Quartet. Tocó como solista con orquestas de
-              Argentina, Chile, Paraguay y Ecuador, y estrenó obras de compositores argentinos como Gabriel Senanes y
-              Fernando Lerman.
-            </p>
-            <p>
-              En música de cámara fundó Torre7 Ensamble, integra AKor Trío y dirige el Quinteto y el Ensamble de
-              Clarinetes de Buenos Aires. Es artista de Henri Selmer Paris y de BG France, y especialista de producto
-              de D’Addario Woodwinds para América Latina.
-            </p>
-            <p className="bio__seguir">
-              <Enlace className="enlace" a="/orquestas-y-ensambles">
-                Ver orquestas, ensambles y estrenos
-              </Enlace>
-            </p>
-          </div>
-
-          {/* Foto que pasó el cliente (Facebook, 1440 × 1920). */}
+        <figure className="bio__retrato">
           <Foto
-            base="amalia-orquesta"
+            {...ORQUESTA}
+            como="div"
             className="bio__foto"
-            alt="Amalia Del Giudice con dos compañeros de la fila de clarinetes en el escenario, junto a la partitura de Carmina Burana"
-            ancho={1440}
-            alto={1920}
-            sizes="(max-width: 899px) 100vw, 38vw"
+            sizes="(max-width: 699px) 100vw, (max-width: 1328px) 38vw, 464px"
             posicion="50% 40%"
+            prioridad
           />
+          <figcaption className="nota">Amalia, a la izquierda, con sus compañeros de la fila de clarinetes.</figcaption>
+        </figure>
+
+        <div className="bio__texto">
+          {BIOGRAFIA.capitulos.map((c) => (
+            <section key={c.titulo} className="capitulo">
+              <h2 className="nombre">{c.titulo}</h2>
+              {c.parrafos.map((p) => (
+                <p key={p}>
+                  <Texto>{p}</Texto>
+                </p>
+              ))}
+            </section>
+          ))}
+          <ul className="enlaces">
+            <li>
+              <Enlace className="enlace enlace--solo" a="/orquestas-y-ensambles">
+                Orquestas, ensambles y estrenos
+              </Enlace>
+            </li>
+            <li>
+              <Enlace className="enlace enlace--solo" a="/discos">
+                Discografía
+              </Enlace>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

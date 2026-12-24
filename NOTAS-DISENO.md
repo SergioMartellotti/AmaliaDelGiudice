@@ -1,69 +1,92 @@
 # Amalia Del Giudice: notas de diseño
 
+**Cómo verlo:** `npm install` y `npm run dev`. Publicado en https://sergiomartellotti.github.io/AmaliaDelGiudice/ (se actualiza solo con cada push a `main`).
+
 ## Dirección (versión 3, diciembre de 2026)
 
-Un sitio clásico de solista, en la línea de las referencias que pasó el cliente (Pierre Génisson, Martin Fröst, Julian Bliss, David Shifrin). Se descartaron las versiones anteriores:
+Un sitio clásico de solista, en la línea de las referencias que pasó el cliente (Pierre Génisson, Martin Fröst, Julian Bliss, David Shifrin). Los datos se componen como en un programa de concierto: la obra en itálica, el autor en redonda y el resto en la letra del texto, sin etiquetas en mayúsculas.
+
+**Cómo se separa el contenido:** dos secciones seguidas sobre blanco llevan una línea fina en el medio (`.seccion--sigue`); si no, cambia el fondo. Las listas de datos van en filas, con el rótulo a la izquierda, los datos a la derecha y una línea entre una y otra (`.filas`).
+
+**Se probó y se descartó:**
 
 - **Versión 1:** quedó igual al sitio de Sonora.
-- **Versión 2:** un clarinete dibujado como índice. Al cliente le pareció creativa, pero demasiado osada. Además, los dibujos no se parecían a un clarinete real.
+- **Versión 2:** un clarinete dibujado como índice. Al cliente le pareció creativa, pero demasiado osada, y los dibujos no se parecían a un clarinete real.
+- **Fondo celeste:** quedó en su rama, no gustó.
+- **Portada con la foto hasta el borde de la pantalla:** no se veía centrado. Las fotos van dentro del ancho de la página.
+- **Contratapas de los discos:** solo va la tapa.
+- **Textos que aparecen al bajar:** se mueven solo las imágenes.
+- **Secciones separadas solo con aire, sin líneas:** al cliente le pareció desordenado.
+- **Las ciudades de las masterclasses en grande, en Clases:** no sumaba. Quedó una fila en la lista.
 
 ## Estructura
 
-El sitio se divide en páginas, cada una con su ítem en el menú: Biografía, Orquestas y ensambles (con los estrenos), Discos, Videos, Clases, Marcas y Equipamiento (cañas y boquillas). Contacto es el formulario del final del inicio, y los botones de Clases y Equipamiento llevan ahí con el motivo ya elegido. El inicio es la portada y un resumen de todo, con links a cada página: la foto en la orquesta con el primer párrafo de la biografía, cuatro discos, un video, los logos de las marcas (de sus webs oficiales, en `public/img/marcas/`), clases y equipamiento (cada uno con su imagen, que en el celular no va para que el inicio sea más corto) y el contacto. Con ocho ítems, el menú pasa al botón «Menú» por debajo de 1160 px. Las páginas están en `src/paginas.js`, cada una con su título y su descripción. Al publicar, `vite.config.js` crea una carpeta por página con ese título y esa descripción (los buscadores y las vistas previas de WhatsApp o redes los leen sin esperar a que cargue el sitio), `404.html` para cualquier otra dirección y `sitemap.xml` con todas las páginas.
+Cada página tiene su ítem en el menú. Contacto es el formulario del final del inicio, y los botones de Clases, Equipamiento y Estrenos llevan ahí con el motivo ya elegido.
 
-**Al compartir el sitio:** la vista previa usa `public/img/compartir.jpg` (1200 × 630): el nombre en Bodoni y el retrato de la portada. Si cambia el retrato, rehacerla con la misma composición. `index.html` también lleva los datos de Amalia para los buscadores (nombre, oficio, conjuntos y redes).
+- **Inicio:** portada y un resumen de todo, con links a cada página. En el celular, Clases y Equipamiento van sin imagen para que sea más corto. **La portada está aprobada: no tocarla.** La biografía empieza por el cargo actual, a pedido del cliente, aunque repita algo de la portada. Los logos van centrados, cada uno en su columna.
+- **Biografía:** un párrafo destacado y cuatro capítulos. En compu, la foto acompaña la lectura.
+- **Orquestas y ensambles:** tres partes: las orquestas en filas (actualmente, de 1992 a 2016, también integró), los ensambles sobre gris con la foto de AKor Trío, y los estrenos.
+- **Discos:** ¡UFF!, el último disco, va en un recuadro gris que ocupa dos lugares (en el celular, una franja de borde a borde), y los otros seis en grilla. Tango Ballet es un single. En Senanes y en los dos de Argos, el link lleva a un solo tema y lo nombra. Si se suman otras plataformas, van en `escuchar` dentro de `src/data.js`.
+- **Videos:** sobre fondo oscuro, uno grande y tres más. YouTube carga recién al tocarlos. El botón de reproducir va en la esquina para no tapar a los músicos.
+- **Clases:** las cinco propuestas, en filas.
+- **Marcas:** Selmer y BG enlazan a la página de Amalia en cada marca; D'Addario no tiene.
+- **Equipamiento:** dos tarjetas, «Cañas» y «Boquillas», que abren un catálogo encima de la página (idea tomada del visor de Sonora). Se pasa con flechas, teclado, dedo o miniaturas, y «Consultar» lleva al formulario con el producto escrito. Textos y durezas, de daddario.com.
+- **Pie:** bordó, con las secciones, las redes y los créditos de las fotos.
 
-1. **Menú superior fijo:** el nombre a la izquierda y las secciones a la derecha. En celular, un botón «Menú» despliega la lista.
-2. **Portada en dos mitades:**
-   - a la izquierda, el nombre, «Clarinetista», una frase, dos botones y el último disco;
-   - a la derecha, el retrato de Amalia de arriba abajo, dentro del ancho de la página: se recorta fondo a los costados y ella se ve del mismo tamaño que cuando la foto llegaba al borde.
-3. **Biografía:** el texto con la foto en la orquesta al costado y, debajo, una franja «Orquestas y ensambles» con la foto de AKor Trío.
-4. **Estrenos y conciertos como solista.**
-5. **Discografía:** una grilla de tapas cuadradas, de a cuatro en compu. Tango Ballet figura como single, y la portada muestra ¡UFF! como último disco. Debajo de cada disco, «Escuchar en YouTube» (en Senanes y en los dos de Argos lleva a un solo tema y lo nombra). Si se suman Spotify u otras plataformas, se agregan en `escuchar` y la línea pasa a «Escuchar en YouTube y Spotify».
-6. **Videos:** cuatro videos reales: Huellas en el aire (Senanes), las obras de Lerman con Clariperú, Tango Ballet con Torre7 y el quinteto de Villa-Lobos. El reproductor de YouTube carga recién al tocar uno.
-7. **Clases.**
-8. **Marcas que representa:** Selmer, BG y D'Addario, cada una con su logo oficial sobre el nombre. Selmer y BG enlazan a la página de Amalia en cada marca; D'Addario no tiene.
-9. **Cañas y boquillas D'Addario:**
-   - la página va sobre gris, para que el recuadro y las tarjetas blancas se lean como tales;
-   - un recuadro «¿No sabés cuál elegir?» para pedir asesoramiento;
-   - dos tarjetas, «Cañas» y «Boquillas». Cada una abre un catálogo encima de la página (idea tomada del visor de Sonora);
-   - en el catálogo se pasa de modelo con las flechas, el teclado, deslizando o con las miniaturas. Esc lo cierra;
-   - cañas: Reserve Classic, Reserve, Reserve Evolution, Royal Mitchell Lurie, Rico y VENN. Boquillas: Reserve, Reserve Evolution y Graftonite;
-   - textos y durezas tomados de daddario.com;
-   - cada «Consultar» cierra el catálogo y lleva al formulario con el producto ya escrito.
-10. **Contacto:** el formulario y las redes.
-11. **Pie oscuro:** el nombre, las secciones en dos columnas y las redes. En el celular, las redes van en una fila debajo.
+Las páginas están en `src/paginas.js`, con su título y su descripción. Al publicar, `vite.config.js` crea una carpeta por página, `404.html` y `sitemap.xml`. `index.html` lleva los datos de Amalia para los buscadores.
 
-## Paleta y tipos
+## Colores
 
 | Nombre | Hex | Uso |
 |---|---|---|
 | blanco | #FFFFFF | fondo |
-| gris | #F2F1EE | secciones alternas y formulario |
-| tinta | #1F1D1E | texto, botones, banda de videos, pie |
+| gris | #F2F1EE | contacto, equipamiento, ensambles y último disco |
+| tinta | #1F1D1E | texto, botones y franja de videos |
 | suave | #5F5A5C | texto secundario |
-| bordó | #7B2D3B | acento: línea sobre los títulos, enlace actual, «Clarinetista» |
+| línea | #D3CEC7 | bajo la cabecera, entre secciones y entre filas |
+| borde | #8A8581 | bordes de los campos |
+| bordó | #7B2D3B | acento: enlaces, página actual y pie |
+| error | #A32A1C | avisos del formulario |
 
-- **Títulos:** Bodoni Moda.
-- **Texto:** Instrument Sans.
+## Letras
+
+- **Bodoni Moda** para títulos, obras y nombres. **Instrument Sans** para el texto.
+- Los tamaños son siete, en variables `--letra-…`, más los propios de la portada.
+- Bodoni afina los trazos cuando crece, y en una pantalla común los de los títulos desaparecían. Por eso el corte se elige a mano (`--corte-titulo`, `--corte-obra`, `--corte-nombre`). En CSS, `font-variation-settings` va siempre después de `font`, que lo borra.
+- «Respaldo Serif» y «Respaldo Sans» son letras del sistema ajustadas para ocupar lo mismo: al llegar las del sitio, los renglones casi no se mueven.
+
+## Tamaños de pantalla
+
+- **1159 px o menos:** el menú pasa al botón «Menú».
+- **1100:** discos de a tres.
+- **899:** tablet, con la portada y el resumen en una columna y el catálogo a pantalla completa.
+- **699:** celular, todo en una columna.
+- **359:** nombre y botón más chicos.
+
+## Movimiento
+
+Una sola curva y tres duraciones. Al cambiar de página, la foto que se tocó viaja a su lugar en la página nueva y la línea del menú se desliza al ítem actual. Con «reducir movimiento» activado, nada se anima.
 
 ## Fotos
 
 - **De Amalia, bajadas de sus páginas públicas:**
-  - el retrato de la portada, de Henri Selmer Paris;
+  - el retrato de la portada, de Henri Selmer Paris. De ahí sale también `compartir.jpg`, la vista previa al compartir el sitio;
   - el retrato con la abrazadera, en Marcas, de BG France;
-  - la foto en la orquesta, en Biografía, en 1440 × 1920 (la pasó el cliente);
-  - AKor Trío, en Biografía: el afiche del concierto con los datos borrados. La versión entera, sin textos, está en `material/akor-trio-sin-texto.jpg`.
-- **De los productos:** las fotos oficiales de daddario.com, en `public/img/productos/`.
-- **Provisoria de Wikimedia Commons:** la partitura de Clases, que también se usa en el inicio.
-- **Para compartir:** `compartir.jpg` sale del retrato de la portada.
+  - la foto en la orquesta, en Biografía, de sus redes (la pasó el cliente en 1440 × 1920);
+  - AKor Trío, en Orquestas y ensambles: el afiche de un concierto con los datos borrados. La versión entera está en `material/akor-trio-sin-texto.jpg`.
+- **De los productos:** las oficiales de daddario.com, en `public/img/productos/`.
+- **De los videos:** las imágenes que publica YouTube.
+- **Provisoria, de Wikimedia Commons:** la partitura de Clases y del inicio, de Garry Knight (CC BY 2.0, que pide nombrarlo: está en los créditos del pie). Se probó cambiarla por un detalle de las manos de Amalia y el cliente prefirió la partitura.
+
+La biografía sale de https://www.ecpba-clarinetes.com/amaliadelgiudice.
 
 ## Pendiente de Amalia
 
-- **Fotos:** los originales en alta resolución y el nombre de cada fotógrafo, antes de publicar.
-- **Foto que falta:** una de Amalia dando clase.
-- **Productos:** confirmar cuáles de las cañas y boquillas D'Addario vende, en qué cajas y a qué precio.
-- **Tapas:** están las siete, solo el frente (van en `tapa` dentro de `src/data.js`). La de 5 esquinas porteñas y la de Senanes llegaron en 500 px; conviene pedirlas más grandes. Confirmar el año del CD 2 de Argos (Colección Revista Clásica): por ahora dice 2000.
-- **Correo real:** hoy es `.example`.
-- **Datos a confirmar:** precios y productos.
-- **Detalle de las clases y los años en la Banda Sinfónica:** están marcados «PROVISORIO» en `src/data.js`.
+- **Correo real:** hoy es `.example`, así que las consultas del formulario no le llegan.
+- **Fotos:** los originales en alta resolución, el nombre de cada fotógrafo y su permiso. Falta una de ella dando clase.
+- **Biografía:** que la lea y la apruebe.
+- **Clases:** niveles, días y modalidad.
+- **Productos:** cuáles vende, en qué cajas y a qué precio.
+- **Discos:** el año del CD 2 de Argos (dice 2000) y tapas más grandes de 5 esquinas porteñas y Senanes, que llegaron en 500 px.
+- **Nombre exacto de la orquesta de Asunción:** según la fuente, «Orquesta de Cámara Municipal de Asunción» u «Orquesta de Cámara Ciudad de Asunción». El sitio usa las dos.
+- **Dominio propio**, si va a tener. Hay que cambiar `base` en `vite.config.js`.

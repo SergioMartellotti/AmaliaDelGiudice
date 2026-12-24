@@ -21,6 +21,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/img/amalia-retrato-960.jpg" as="image" imagesrcset="/img/amalia-retrato-500.jpg 500w, /img/amalia-retrato-960.jpg 960w, /img/amalia-retrato-1280.jpg 1280w" imagesizes="(max-width: 899px) 100vw, 50vw" fetchpriority="high" />
+    <!-- las dos letras del sitio se piden desde el principio, sin sacarle lugar al programa ni a la foto de la portada -->
+    <link rel="preload" href="/node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -30,11 +33,17 @@
         "description": "Solista adjunta de clarinete de la Orquesta Estable del Teatro Argentino de La Plata.",
         "url": "https://sergiomartellotti.github.io/AmaliaDelGiudice/",
         "image": "https://sergiomartellotti.github.io/AmaliaDelGiudice/img/compartir.jpg",
-        "nationality": "Argentina",
+        "nationality": { "@type": "Country", "name": "Argentina" },
+        "award": "Primer Premio por unanimidad, École Normale de Musique de Paris (1994)",
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "École Normale de Musique de Paris" },
+          { "@type": "CollegeOrUniversity", "name": "Conservatorio Carlos López Buchardo" }
+        ],
         "memberOf": [
           { "@type": "MusicGroup", "name": "Orquesta Estable del Teatro Argentino de La Plata" },
           { "@type": "MusicGroup", "name": "Torre7 Ensamble" },
-          { "@type": "MusicGroup", "name": "AKor Trío" }
+          { "@type": "MusicGroup", "name": "AKor Trío" },
+          { "@type": "MusicGroup", "name": "Quinteto de Clarinetes de Buenos Aires" }
         ],
         "sameAs": [
           "https://www.instagram.com/amaliadelgiudice.profesional/",

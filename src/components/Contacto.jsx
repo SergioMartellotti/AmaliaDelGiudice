@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { desplazamiento } from '../aparecer';
 import { CORREO, MOTIVOS, REDES } from '../data';
+import { Externo } from '../rutas';
 
 const ERRORES = {
   motivo: 'Elegí el motivo de la consulta.',
@@ -39,7 +41,10 @@ export default function Contacto({ pedido }) {
     setErrores(nuevos);
     const primero = Object.keys(nuevos)[0];
     if (primero) {
-      refs[primero].current?.focus();
+      // el campo entero a la vista, con su etiqueta: si no, en el celular quedaba detrás de la cabecera
+      const campo = refs[primero].current;
+      campo.focus({ preventScroll: true });
+      campo.closest('.campo').scrollIntoView({ behavior: desplazamiento(), block: 'nearest' });
       return;
     }
     const motivo = MOTIVOS.find((m) => m.id === valores.motivo).nombre;
@@ -53,22 +58,22 @@ export default function Contacto({ pedido }) {
   const ayuda = (campo) => (errores[campo] ? `${campo}-error` : undefined);
 
   return (
-    <section id="contacto" className="seccion" aria-labelledby="contacto-t">
+    <section id="contacto" className="seccion seccion--gris" aria-labelledby="contacto-t">
       <div className="contenedor contacto">
         <div className="contacto__texto">
-          <h2 id="contacto-t" className="titulo">
+          <h2 id="contacto-t" className="titulo" tabIndex={-1}>
             Contacto
           </h2>
           <p className="intro">
             Para programar un concierto, pedir una clase o consultar por cañas D’Addario, escribile a Amalia y te responde
             por correo.
           </p>
-          <ul className="contacto__redes">
+          <ul className="enlaces contacto__redes">
             {REDES.map((r) => (
               <li key={r.nombre}>
-                <a className="enlace" href={r.url} target="_blank" rel="noreferrer">
+                <Externo className="enlace enlace--solo" href={r.url}>
                   {r.nombre}
-                </a>
+                </Externo>
               </li>
             ))}
           </ul>
@@ -103,7 +108,7 @@ export default function Contacto({ pedido }) {
             { id: 'nombre', etiqueta: 'Nombre', tipo: 'text', auto: 'name' },
             { id: 'correo', etiqueta: 'Correo', tipo: 'email', auto: 'email' },
           ].map((c) => (
-            <div key={c.id} className="campo">
+            <div key={c.id} className="campo campo--mitad">
               <label className="campo__etiqueta" htmlFor={`f-${c.id}`}>
                 {c.etiqueta}
               </label>
@@ -151,7 +156,15 @@ export default function Contacto({ pedido }) {
             Escribir a Amalia
           </button>
           <p className="formulario__estado" role="status">
-            {abierto ? 'Se abrió tu programa de correo con la consulta lista para enviar.' : ''}
+            {abierto && (
+              <>
+                Se abrió tu programa de correo con la consulta lista para enviar. Si no se abrió, escribile a{' '}
+                <a className="enlace" href={`mailto:${CORREO}`}>
+                  {CORREO}
+                </a>
+                .
+              </>
+            )}
           </p>
         </form>
       </div>

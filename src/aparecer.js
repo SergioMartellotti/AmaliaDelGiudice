@@ -1,47 +1,24 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
-// Movimiento del sitio. Todo el efecto visual está en styles.css (busca «movimiento»); acá solo se decide
-// qué bloques aparecen y cuándo. Con «reducir movimiento» activado en el sistema no se anima nada.
+// Movimiento del sitio. El efecto está en styles.css (busca «movimiento»); acá solo se decide cuándo.
+// Se mueven nada más que las imágenes: las fotos, las tapas y los videos se asientan en su marco al llegar a
+// ellos, con el mismo gesto que el retrato de la portada. Los textos están siempre quietos y a la vista.
+// Con «reducir movimiento» activado en el sistema no se anima nada.
 
-// Los bloques que aparecen al llegar a ellos (o al entrar a la página, si ya están a la vista).
-// Si un bloque está dentro de otro de la lista, se anima solo el de afuera.
-const BLOQUES = [
-  '.seccion .titulo',
-  '.seccion .intro',
-  '.cabeza > .enlace',
-  '.resumen__foto',
-  '.resumen__texto > *',
-  '.bio__texto > *',
-  '.bio__foto',
-  '.conjuntos__foto',
-  '.ensamble',
-  '.estrenos .subtitulo',
-  '.obra',
-  '.orquestas li',
-  '.disco',
-  '.destacado',
-  '.video',
-  '.logos li',
-  '.ofrece__item',
-  '.par__foto',
-  '.clase',
-  '.seccion .boton',
-  '.marcas-par__foto',
-  '.marca',
-  '.tienda__cabeza p',
-  '.asesoria',
-  '.vitrina__grupo',
-  '.contacto > *',
-].join(', ');
+// la portada tiene su propia entrada
+const MARCOS = '.foto:not(.portada__foto), .tapa:not(.tapa--chica), .video__marco';
 
-const PASO = 90; // ms entre bloques que aparecen juntos (por ejemplo, las tapas de una fila)
-const MAXIMO = 6; // a partir del sexto, todos con la misma demora
+const PASO = 80; // ms entre las imágenes que aparecen juntas (por ejemplo, las tapas de una fila)
+const MAXIMO = 4; // a partir de la quinta, todas con la misma demora
 
 export const conMovimiento = () =>
   typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Se llama una vez, antes del primer render: marca la página para que el CSS oculte los bloques hasta que
-// aparezcan, y pone en marcha la entrada de la portada, que se ve solo la primera vez.
+// Para los desplazamientos hechos desde JS: el navegador no los corta solo cuando se pide reducir el movimiento.
+export const desplazamiento = () => (conMovimiento() ? 'smooth' : 'instant');
+
+// Se llama una vez, antes del primer render: marca la página para que el CSS espere a las imágenes, y pone en
+// marcha la entrada de la portada, que se ve solo la primera vez.
 export function prepararMovimiento() {
   if (!conMovimiento()) return;
   const raiz = document.documentElement;
@@ -49,20 +26,37 @@ export function prepararMovimiento() {
   setTimeout(() => raiz.classList.remove('entrada'), 2600);
 }
 
-// Después de cada cambio de página: busca los bloques nuevos y los muestra a medida que entran en pantalla.
-export function useAparecer(contenedor, clave) {
+// Avisa cuándo terminó de cargar una imagen (también si ya estaba guardada, o si falló y hay que mostrar su texto).
+// Devuelve el valor para data-cargada, que va en el marco, y lo que hay que ponerle al <img>.
+export function useCarga() {
+  const imagen = useRef(null);
+  const [cargada, setCargada] = useState(false);
+  useLayoutEffect(() => {
+    if (imagen.current?.complete && imagen.current.naturalWidth) setCargada(true);
+  }, []);
+  const lista = () => setCargada(true);
+  return [cargada || undefined, { ref: imagen, onLoad: lista, onError: lista }];
+}
+
+// Después de cada cambio de página: muestra las imágenes a medida que entran en pantalla.
+export function useAparecer(contenedor, ruta, vez) {
   useLayoutEffect(() => {
     const raiz = contenedor.current;
     if (!raiz || !document.documentElement.classList.contains('anima')) return undefined;
+    const marcos = [...raiz.querySelectorAll(MARCOS)];
 
-    const todos = [...raiz.querySelectorAll(BLOQUES)];
-    const bloques = todos.filter((el) => !todos.some((otro) => otro !== el && otro.contains(el)));
-    bloques.forEach((el) => el.setAttribute('data-aparecer', ''));
+    // al cambiar de página, lo que ya está a la vista llega con ella: solo se aclara, sin entrar por su cuenta
+    if (vez > 0) {
+      marcos.forEach((el) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top < window.innerHeight && bottom > 0) el.classList.add('visible', 'quieta');
+      });
+    }
 
     const observador = new IntersectionObserver(
       (entradas) => {
-        // los que entran juntos aparecen uno tras otro, en el orden en que se leen
-        const nuevos = entradas
+        // las que entran juntas aparecen una tras otra, en el orden en que se leen
+        const nuevas = entradas
           .filter((e) => e.isIntersecting)
           .map((e) => e.target)
           .sort((a, b) => {
@@ -70,7 +64,7 @@ export function useAparecer(contenedor, clave) {
             const rb = b.getBoundingClientRect();
             return Math.round(ra.top - rb.top) || ra.left - rb.left;
           });
-        nuevos.forEach((el, i) => {
+        nuevas.forEach((el, i) => {
           el.style.setProperty('--retraso', `${Math.min(i, MAXIMO) * PASO}ms`);
           el.classList.add('visible');
           observador.unobserve(el);
@@ -78,7 +72,9 @@ export function useAparecer(contenedor, clave) {
       },
       { rootMargin: '0px 0px -6% 0px' },
     );
-    bloques.forEach((el) => observador.observe(el));
+    marcos.filter((el) => !el.classList.contains('visible')).forEach((el) => observador.observe(el));
     return () => observador.disconnect();
-  }, [contenedor, clave]);
+    // "vez" se lee en el momento del cambio: repetir un link de la misma página no tiene que revisar nada
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contenedor, ruta]);
 }

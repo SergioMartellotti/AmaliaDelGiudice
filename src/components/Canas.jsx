@@ -36,9 +36,21 @@ function Catalogo({ grupo, inicio, onCerrado, onConsultar }) {
   const dlg = useRef(null);
   const toque = useRef(null);
   const [i, setI] = useState(inicio);
+  const [sentido, setSentido] = useState(0); // hacia dónde se pasó: la foto entra desde ese lado
   const n = grupo.items.length;
   const p = grupo.items[i];
-  const ir = (paso) => setI((x) => (x + paso + n) % n);
+  const ir = (paso) => {
+    setSentido(paso);
+    setI((x) => (x + paso + n) % n);
+  };
+  const elegir = (k) => {
+    setSentido(Math.sign(k - i));
+    setI(k);
+  };
+  const cerrar = () => {
+    dlg.current.close();
+    onCerrado();
+  };
 
   useEffect(() => {
     if (!dlg.current.open) dlg.current.showModal();
@@ -50,7 +62,7 @@ function Catalogo({ grupo, inicio, onCerrado, onConsultar }) {
       className="catalogo"
       aria-labelledby="catalogo-t"
       onClose={onCerrado}
-      onClick={(e) => e.target === dlg.current && dlg.current.close()}
+      onClick={(e) => e.target === dlg.current && cerrar()}
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') ir(1);
         if (e.key === 'ArrowLeft') ir(-1);
@@ -61,7 +73,7 @@ function Catalogo({ grupo, inicio, onCerrado, onConsultar }) {
           <h2 id="catalogo-t" className="catalogo__titulo">
             {grupo.titulo}
           </h2>
-          <button type="button" className="catalogo__cerrar" onClick={() => dlg.current.close()} aria-label="Cerrar">
+          <button type="button" className="catalogo__cerrar" onClick={cerrar} aria-label="Cerrar">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -81,7 +93,7 @@ function Catalogo({ grupo, inicio, onCerrado, onConsultar }) {
           }}
         >
           <div className="catalogo__visor">
-            <div className="catalogo__foto" key={p.nombre}>
+            <div className="catalogo__foto" key={p.nombre} style={{ '--sentido': sentido }}>
               <img src={p.foto} alt={grupo.alt(p)} width="640" height="640" />
             </div>
             <button type="button" className="catalogo__flecha catalogo__flecha--ant" onClick={() => ir(-1)} aria-label="Modelo anterior">
@@ -121,7 +133,7 @@ function Catalogo({ grupo, inicio, onCerrado, onConsultar }) {
                   type="button"
                   className="catalogo__mini"
                   aria-current={k === i ? 'true' : undefined}
-                  onClick={() => setI(k)}
+                  onClick={() => elegir(k)}
                 >
                   <img src={m.foto} alt="" width="640" height="640" loading="lazy" />
                   <span>{m.nombre}</span>
@@ -147,17 +159,17 @@ export default function Canas({ onPedir }) {
     setAbierto(null);
     volver.current?.focus();
   };
-  // Al consultar se cierra el catálogo y la página baja al formulario, que queda con el foco.
+  // Al consultar se cierra el catálogo y se pasa al formulario del inicio, con el pedido ya escrito.
   const consultar = (mensaje) => {
     volver.current = null;
-    document.querySelector('.catalogo')?.close();
+    setAbierto(null);
     onPedir('canas', mensaje);
   };
 
   return (
     <section id="equipamiento" className="seccion seccion--gris" aria-labelledby="canas-t">
       <div className="contenedor">
-        <div className="tienda__cabeza">
+        <div className="tienda">
           <div>
             <h1 id="canas-t" className="titulo" tabIndex={-1}>
               Equipamiento
@@ -168,8 +180,8 @@ export default function Canas({ onPedir }) {
             </p>
           </div>
           <div className="asesoria">
-            <h2 className="asesoria__titulo">¿No sabés cuál elegir?</h2>
-            <p>
+            <h2 className="nombre">¿No sabés cuál elegir?</h2>
+            <p className="asesoria__texto">
               Contale a Amalia qué clarinete, boquilla y dureza usás hoy, y te recomienda el corte y la dureza para probar.
             </p>
             <button
@@ -201,7 +213,7 @@ export default function Canas({ onPedir }) {
               <span className="vitrina__texto">
                 <span className="vitrina__nombre">{g.nombre}</span>
                 <span className="vitrina__resumen">{g.resumen}</span>
-                <span className="vitrina__ver">{g.ver}</span>
+                <span className="enlace enlace--solo">{g.ver}</span>
               </span>
             </button>
           ))}

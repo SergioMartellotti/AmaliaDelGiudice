@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCarga } from '../aparecer';
 
 // Foto en varios anchos, guardada como public/img/<base>-<ancho>.jpg.
-// Cuando la imagen terminó de cargar, el marco lleva data-cargada (la entrada de la portada espera a eso).
+// Cuando la imagen terminó de cargar, el marco lleva data-cargada: recién ahí se muestra (nunca un marco vacío).
+// "viaja" es el nombre con el que la foto pasa a la página siguiente (ver «lleva» en rutas.jsx).
 export default function Foto({
   base,
   alt,
@@ -12,18 +13,15 @@ export default function Foto({
   posicion = '50% 50%',
   className = '',
   prioridad = false,
+  viaja,
+  como: Marco = 'figure',
 }) {
   const medio = anchos[Math.min(1, anchos.length - 1)];
-  const imagen = useRef(null);
-  const [cargada, setCargada] = useState(false);
-  useEffect(() => {
-    if (imagen.current?.complete && imagen.current.naturalWidth) setCargada(true);
-  }, []);
+  const [cargada, imagen] = useCarga();
   return (
-    <figure className={`foto ${className}`} data-cargada={cargada || undefined}>
+    <Marco className={`foto ${className}`} data-cargada={cargada} data-viaja={viaja}>
       <img
-        ref={imagen}
-        onLoad={() => setCargada(true)}
+        {...imagen}
         src={`${import.meta.env.BASE_URL}img/${base}-${medio}.jpg`}
         srcSet={anchos.map((w) => `${import.meta.env.BASE_URL}img/${base}-${w}.jpg ${w}w`).join(', ')}
         sizes={sizes}
@@ -35,6 +33,6 @@ export default function Foto({
         decoding="async"
         style={{ objectPosition: posicion }}
       />
-    </figure>
+    </Marco>
   );
 }

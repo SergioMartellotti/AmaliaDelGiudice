@@ -1,5 +1,7 @@
-// Contenido del sitio. Todo sale de fuentes públicas sobre Amalia (BG France, Selmer, ECpBA, su Instagram
-// y su canal de YouTube); lo que falta confirmar con ella está marcado con "PROVISORIO".
+// Contenido del sitio. Todo sale de fuentes públicas sobre Amalia (BG France, Selmer, su Instagram, su canal de
+// YouTube y la biografía que publica su quinteto: ecpba-clarinetes.com/amaliadelgiudice); lo que falta confirmar
+// con ella está marcado con "PROVISORIO".
+// En los textos, lo que va entre guiones bajos (_Huellas en el aire_) es el nombre de una obra y sale en itálica.
 
 // Menú superior: cada ítem lleva a su página ("id" es su dirección: /biografia).
 // Contacto es el formulario del final del inicio.
@@ -25,32 +27,117 @@ export const YOUTUBE = REDES[1].url;
 // PROVISORIO: dirección de prueba hasta tener el correo real de Amalia.
 export const CORREO = 'hola@amaliadelgiudice.example';
 
-export const ENSAMBLES = [
-  { nombre: 'Orquesta Estable del Teatro Argentino de La Plata', rol: 'Solista adjunta de clarinete', cuando: 'Actualmente' },
-  // PROVISORIO: BG France habla de «25 años» en la Banda Sinfónica.
-  { nombre: 'Banda Sinfónica de la Ciudad de Buenos Aires', rol: 'Solista de clarinete', cuando: '1992 a 2016' },
-  { nombre: 'Torre7 Ensamble', rol: 'Quinteto de cañas', cuando: 'Fundadora' },
-  { nombre: 'AKor Trío', rol: 'Trío de violín, clarinete y piano', cuando: 'Integrante' },
-  { nombre: 'Quinteto y Ensamble de Clarinetes de Buenos Aires', rol: 'Ensambles de clarinetes', cuando: 'Fundadora y directora' },
+// PROVISORIO: que Amalia lea la biografía antes de publicar el sitio.
+export const BIOGRAFIA = {
+  // en el inicio: primero quién es hoy y después lo que hizo
+  resumen:
+    'Amalia Del Giudice es solista adjunta de clarinete de la Orquesta Estable del Teatro Argentino de La\u00a0Plata. Entre 1992 y 2016 fue solista de la Banda Sinfónica de la Ciudad de Buenos Aires.',
+  resumenMas:
+    'Primer Premio por unanimidad de la École Normale de Musique de Paris, solista con orquestas de cuatro países y fundadora de Torre7 Ensamble.',
+  destacado:
+    'Amalia Del Giudice es solista adjunta de clarinete de la Orquesta Estable del Teatro Argentino de La Plata.',
+  capitulos: [
+    {
+      titulo: 'Formación',
+      parrafos: [
+        'Estudió clarinete con Eduardo Ihidoype, Mariano Frogioni y Luis Rossi, y en 1989 se recibió de Profesora Nacional Superior de Música en el Conservatorio Carlos López Buchardo.',
+        'En 1992 ganó la beca de la Fundación Antorchas para estudiar en París con Guy Deplus, y en 1994 egresó de la École Normale de Musique con el Primer Premio por unanimidad. También estudió música de cámara en el Conservatorio de Montreuil, en la cátedra de Pascal Proust, y egresó con medalla de oro.',
+        'Participó en clases magistrales de Stanley Drucker, Antonio Saiote, David Weber, Milan Turkovic y el Amadeus Quartet.',
+      ],
+    },
+    {
+      titulo: 'Orquestas',
+      parrafos: [
+        'Fue solista principal de la Banda Sinfónica de la Ciudad de Buenos Aires desde 1992 hasta 2016. Integró la Filarmónica de Buenos Aires, la Orquesta Estable del Teatro Colón, la Sinfónica Nacional y, en París, la Orquesta Internacional del CROUS, con la que hizo giras por Francia.',
+        'Tocó como solista con orquestas de Argentina, Chile, Paraguay y Ecuador, y estrenó _Huellas en el aire_, de Gabriel Senanes, y _Cinco esquinas porteñas_, de Fernando Lerman.',
+      ],
+    },
+    {
+      titulo: 'Música de cámara',
+      parrafos: [
+        'Es fundadora de Torre7 Ensamble y de AKor Trío, y fundó y dirige el Quinteto y el Ensamble de Clarinetes de Buenos Aires. Formó parte del Quinteto de Vientos Argos, el Trío Sine Nomine y la Camerata Omega.',
+        'En música contemporánea integró el Ensemble XXI, residente en el Centro de Experimentación del Teatro Colón, el Ensamble del CEAMC y la Compañía Oblicua.',
+        'Se presentó en Brasil, Paraguay, Bolivia, Perú, Chile, Ecuador, Colombia, México, Estados Unidos, Puerto Rico, República Dominicana, Francia e Italia.',
+      ],
+    },
+    {
+      titulo: 'Docencia',
+      parrafos: [
+        'Trabajó en el Programa de Orquestas Infantiles y Juveniles de la Ciudad de Buenos Aires y en siete giras de la Orquesta Nacional Juvenil del Bicentenario, como capacitadora de docentes y alumnos. Creó y dirige Proyecto VIVO, un ensamble de clarinetes, y da clases particulares.',
+      ],
+    },
+    {
+      titulo: 'Marcas',
+      parrafos: [
+        'Es artista de Henri Selmer Paris y de BG France, y especialista de producto de D’Addario Woodwinds para América Latina.',
+      ],
+    },
+  ],
+};
+
+// Sus dos cargos de solista, los que van grandes en la página de orquestas.
+// \u00a0 es un espacio donde el renglón no se corta: «de 1992 a 2016» queda siempre junto
+export const CARGOS = [
+  { cuando: 'Actualmente', nombre: 'Orquesta Estable del Teatro Argentino de La Plata', rol: 'Solista adjunta de clarinete' },
+  { cuando: 'De 1992 a 2016', nombre: 'Banda Sinfónica de la Ciudad de Buenos Aires', rol: 'Solista principal de clarinete' },
 ];
 
-// "enInicio": los cuatro discos que se muestran en el inicio (Senanes no, porque Amalia toca un solo tema).
+export const TAMBIEN_INTEGRO = [
+  'Orquesta Filarmónica de Buenos Aires',
+  'Orquesta Estable del Teatro Colón',
+  'Orquesta Sinfónica Nacional',
+  'Orquesta Juvenil de Radio Nacional',
+  'Juventus Lyrica',
+  'Buenos Aires Lírica',
+  'Orquesta Internacional del CROUS, París',
+];
+
+// "discos": los que grabó con ese grupo, como se leen en el link a la discografía.
+export const ENSAMBLES = [
+  { nombre: 'Torre7 Ensamble', texto: 'Quinteto de cañas.', discos: 'Escuchar ¡UFF! y Tango Ballet' },
+  { nombre: 'AKor Trío', texto: 'Violín, clarinete y piano, con Gloria Villa y Carolina Cho.' },
+  {
+    nombre: 'Quinteto y Ensamble de Clarinetes de Buenos Aires',
+    texto: 'Además de fundarlos, los dirige.',
+    discos: 'Escuchar 5 esquinas porteñas',
+  },
+  { nombre: 'Proyecto Herrmann', texto: 'Quinteto de clarinete y cuerdas.' },
+];
+
+export const OTROS_ENSAMBLES = [
+  {
+    titulo: 'También formó parte de',
+    grupos: [
+      'Quinteto de Vientos Argos',
+      'Trío Sine Nomine',
+      'Quinteto de Vientos de la Universidad Nacional de La Plata',
+      'Camerata Omega',
+      'Grupo Música Abierta',
+    ],
+  },
+  { titulo: 'En música contemporánea', grupos: ['Ensemble XXI', 'Ensamble del CEAMC', 'Compañía Oblicua', 'Ensamble Bracelet'] },
+];
+
+// El primero es el último disco: va destacado en la discografía.
+// "enInicio": los cuatro discos que se muestran en el inicio (Senanes no, porque Amalia toca un solo tema), con el
+// dato corto que va debajo del título.
 // Las tapas van en public/img/discos/ como <foto>-320.jpg y <foto>-<ancho>.jpg.
 // "escuchar" lista dónde está el disco (YouTube, Spotify…); "tema" si lleva a un solo tema y no al disco entero.
 // "tipo: 'Single'" lo marca como single y lo saltea como «Último disco» en la portada.
-// PROVISORIO: los discos sin tapa muestran una tapa tipográfica con los colores de "fondo" y "tinta".
+// "obras" (opcional) se lee solo en la discografía. Un disco sin "tapa" muestra su título sobre gris.
 export const DISCOS = [
   {
     titulo: '¡UFF!',
-    enInicio: true,
+    enInicio: 'Torre7 Ensamble, 2023',
     anio: '2023',
     con: 'Torre7 Ensamble',
+    obras: 'Obras de Frido\u00a0ter\u00a0Beek y Marcelo Katz',
     tapa: { foto: 'uff', ancho: 640 },
     escuchar: [{ donde: 'YouTube', url: 'https://www.youtube.com/watch?v=lGZ6kN9Bbsk&list=OLAK5uy_nKiEEUkg9fuXZ5tDFhNq9NXjx4xWiAuvs' }],
   },
   {
     titulo: 'Tango Ballet',
-    enInicio: true,
+    enInicio: 'Single de Torre7 Ensamble, 2024',
     tipo: 'Single',
     anio: '2024',
     con: 'Torre7 Ensamble',
@@ -66,7 +153,7 @@ export const DISCOS = [
   },
   {
     titulo: '5 esquinas porteñas y otras músicas con clarinete',
-    enInicio: true,
+    enInicio: 'Obras de Fernando Lerman, 2017',
     anio: '2017',
     con: 'Con Fernando Lerman y el Quinteto de Clarinetes de Buenos Aires',
     tapa: { foto: 'cinco-esquinas', ancho: 500 },
@@ -83,7 +170,7 @@ export const DISCOS = [
   // PROVISORIO: el año del CD 2; las fuentes de la biografía dicen «1997 y 2000» para los dos.
   {
     titulo: 'Quinteto de Vientos Argos',
-    enInicio: true,
+    enInicio: 'Colección Revista Clásica, 2000',
     anio: '2000',
     con: 'Ligeti, Gandini, Françaix, Ibert y Arnold. Colección Revista Clásica',
     tapa: { foto: 'argos-revista-clasica', ancho: 640 },
@@ -95,35 +182,67 @@ export const DISCOS = [
     anio: '1998',
     con: 'Hindemith, Bozza, Piazzolla y Villa-Lobos. CD Radio Clásica',
     tapa: { foto: 'argos-radio-clasica', ancho: 640 },
-    // en YouTube está solo un tema del disco
-    escuchar: [{ donde: 'YouTube', tema: 'Villa-Lobos', url: 'https://www.youtube.com/watch?v=CJMjnJF9fTQ' }],
+    // en YouTube está solo un tema del disco (\u2060 evita que «Villa-Lobos» se corte en dos renglones)
+    escuchar: [{ donde: 'YouTube', tema: 'Villa-\u2060Lobos', url: 'https://www.youtube.com/watch?v=CJMjnJF9fTQ' }],
   },
 ];
 
-// Videos de su canal de YouTube (youtube.com/user/clarinetrix).
+// Videos en YouTube. El primero va destacado, en el inicio y en su página.
+// "cuadro": qué imagen de las que publica YouTube se muestra antes de tocarlo. Sin nada, la portada del video;
+// 1, 2 o 3 son cuadros del video. Con "tapa" se muestra la tapa de un disco (el video es solo audio).
 export const VIDEOS = [
-  { id: 'GWpFm9QK_Gc', titulo: 'Gabriel Senanes, Huellas en el aire (estreno mundial)', con: 'Orquesta de Cámara Municipal de Asunción', duracion: '19:13' },
-  { id: '6cbLntcnNfM', titulo: 'Fernando Lerman, Gardeliana y otras obras', con: 'Quinteto de cuerdas de Clariperú', duracion: '15:01' },
-  { id: 'GArrtUhg93k', titulo: 'Astor Piazzolla, Tango Ballet', con: 'Torre7 Ensamble', duracion: '14:08' },
-  { id: 'CJMjnJF9fTQ', titulo: 'Heitor Villa-Lobos, Quinteto en forma de Choros', duracion: '10:06' },
+  {
+    id: 'GWpFm9QK_Gc',
+    obra: 'Huellas en el aire',
+    autor: 'Gabriel Senanes',
+    dato: 'Estreno mundial, con la Orquesta de Cámara Municipal de Asunción',
+    duracion: '19:13',
+  },
+  {
+    id: '6cbLntcnNfM',
+    obra: 'Gardeliana',
+    yMas: ' y otras obras',
+    autor: 'Fernando Lerman',
+    dato: 'Con el quinteto de cuerdas de Clariperú',
+    duracion: '15:01',
+    cuadro: 3, // la portada del video tiene un cartel que tapa a los músicos
+  },
+  {
+    id: 'GArrtUhg93k',
+    obra: 'Tango Ballet',
+    autor: 'Astor Piazzolla',
+    dato: 'Con Torre7 Ensamble',
+    duracion: '14:08',
+    ampliada: true, // la portada del video muestra los botones de un reproductor: ampliada, quedan fuera del marco
+  },
+  {
+    id: 'CJMjnJF9fTQ',
+    obra: 'Quinteto en forma de Choros',
+    autor: 'Heitor Villa-Lobos',
+    dato: 'Con el Quinteto de Vientos Argos',
+    duracion: '10:06',
+    tapa: 'argos-radio-clasica',
+  },
 ];
 
 export const ESTRENOS = [
   {
     obra: 'Huellas en el aire',
     autor: 'Gabriel Senanes',
-    nota: 'Concierto para clarinete y orquesta. Estreno mundial en el X Festival de Asunción.',
+    nota: 'Concierto para clarinete y orquesta, en el X Festival de Asunción, Paraguay.',
+    enlace: { a: '/videos', texto: 'Ver el video del estreno' },
   },
   {
     obra: 'Cinco esquinas porteñas',
     autor: 'Fernando Lerman',
-    nota: 'Para clarinete y banda. Estreno mundial con la Banda Metropolitana de Quito.',
+    nota: 'Para clarinete y banda, con la Banda Metropolitana de Quito, Ecuador.',
+    enlace: { a: '/discos', texto: 'Escuchar el disco' },
   },
 ];
 
 export const SOLISTA_CON = [
   'Orquesta Sinfónica de Corrientes',
-  'Orquesta Estable de Tucumán',
+  'Orquesta Estable de Tucumán, tres veces',
   'Orquesta Filarmónica de Río Negro',
   'Orquesta Sinfónica de Santa Fe',
   'Orquesta Sinfónica de Mar del Plata',
@@ -131,13 +250,16 @@ export const SOLISTA_CON = [
   'Orquesta de Cámara Ciudad de Asunción',
 ];
 
+// PROVISORIO: los niveles, los días y la modalidad de las clases particulares.
 export const CLASES = [
   { nombre: 'Clases particulares', texto: 'Para estudiantes de clarinete de todos los niveles. Días y modalidad por consulta.' },
   { nombre: 'Masterclasses', texto: 'En congresos y festivales de Argentina, Brasil, Chile, Perú, Ecuador, Bolivia, México e Italia.' },
+  { nombre: 'Talleres de música de cámara', texto: 'En distintas ciudades del país.' },
   { nombre: 'Proyecto VIVO', texto: 'El ensamble de clarinetes que creó y dirige.' },
   {
     nombre: 'Orquestas infantiles y juveniles',
-    texto: 'Docente del programa de la Ciudad de Buenos Aires y capacitadora en siete giras de la Orquesta Nacional Juvenil del Bicentenario.',
+    texto:
+      'Trabajó en el programa de la Ciudad de Buenos Aires y en siete giras de la Orquesta Nacional Juvenil del Bicentenario, como capacitadora de docentes y alumnos.',
   },
 ];
 
@@ -147,14 +269,14 @@ export const MARCAS = [
     marca: 'Henri Selmer Paris',
     logo: { archivo: 'selmer.svg', ancho: 97, alto: 70 },
     rol: 'Artista Selmer',
-    enlace: 'https://www.selmer.fr/en-int/blogs/artistes/amalia-del-giudice',
+    enlace: { url: 'https://www.selmer.fr/en-int/blogs/artistes/amalia-del-giudice', texto: 'Ver su página en Selmer' },
     texto: 'Forma parte del grupo de artistas de la casa francesa de instrumentos de viento.',
   },
   {
     marca: 'BG France',
     logo: { archivo: 'bg.svg', ancho: 114, alto: 114 },
     rol: 'Artista BG',
-    enlace: 'https://bgfrance.com/es/blog/amalia-del-giudice-n92',
+    enlace: { url: 'https://bgfrance.com/es/blog/amalia-del-giudice-n92', texto: 'Ver su página en BG' },
     cita: 'Hace treinta años que uso las abrazaderas BG.',
     texto: 'Toca con las abrazaderas Tradition de oro 24 y Dúo de oro rosa.',
   },
@@ -256,7 +378,7 @@ export const FOTOS_DE_AMALIA = [
   { foto: 'AKor Trío', fuente: 'afiche de un concierto del trío, sin los datos del concierto', pagina: null },
 ];
 
-// Foto provisoria de Wikimedia Commons (una partitura, sin personas).
+// Foto provisoria de Wikimedia Commons, en Clases y en el inicio. La licencia pide nombrar al autor.
 export const CREDITOS = [
   {
     foto: 'Una partitura en el atril',
